@@ -506,3 +506,190 @@ section:not(.hero) {
     font-size: 0.85rem;
   }
 }
+/* ===== BLOCKOUT STEP ANIMATION ===== */
+
+.blockout-animation {
+  width: 100%;
+  margin: 1.5rem auto 0;
+}
+
+.blockout-animation-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.blockout-animation-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.blockout-animation-caption {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.blockout-animation-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.blockout-animation-toggle {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.blockout-animation-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: rgba(77, 166, 255, 0.12);
+}
+/* ===== INTRO 3-PHOTO SHOWCASE ===== */
+    .intro-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .intro-showcase-grid img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-showcase-grid img:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .intro-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+/* ===== INTRO 3-PHOTO SHOWCASE (WIDE 3-COLUMN) ===== */
+    .intro-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1rem;
+      /* Ανοίγει το πλάτος στα 1400px αντί για 900px */
+      width: 92vw;
+      max-width: 1400px;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .intro-showcase-grid img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-showcase-grid img:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 900px) {
+      .intro-showcase-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+    }
+ /* ===== BEAT CARDS (Full-Width Video/Image + Text Below) ===== */
+    .beat-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+      /* Κάνει τα cards λίγο πιο φαρδιά για ακόμα μεγαλύτερο βίντεο */
+      width: 92vw;
+      max-width: 1050px;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .beat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .beat-card video,
+    .beat-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .beat-card img {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .beat-card img:hover {
+      transform: scale(1.01);
+    }
+
+    .beat-card-info {
+      padding: 0 0.5rem 0.3rem;
+    }
+
+    .beat-card-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .beat-card-info p {
+      margin-bottom: 0;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 768px) {
+      .beat-cards {
+        width: 100%;
+      }
+
+      .beat-card {
+        padding: 1rem;
+      }
+    }

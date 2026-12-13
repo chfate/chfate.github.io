@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Level Design Blockout Case Study by Christos Moiras."/>
+
+  <title>Rooftops | Christos Moiras</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="../project-page.css"/>
+
+  <style>
+    /* ===== SECTION SPACING & BREATHING ROOM ===== */
+    .project-section {
+      margin-bottom: 4.5rem !important;
+      padding-top: 1rem;
+    }
+
+    .project-section + .project-section {
+      padding-top: 3.5rem !important;
+    }
+
+    .sub-section {
+      margin-top: 3.5rem;
+    }
+
+    .sub-gallery-title {
+      margin-top: 3.5rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* ===== QUICK JUMP NAVIGATION (TABLE OF CONTENTS) ===== */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      max-width: 1000px;
+      margin: 2rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .toc-link {
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* ===== RESPONSIVE 16:9 VIDEO EMBED ===== */
+    .video-embed-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+      margin-top: 1.5rem;
+    }
+
+    .video-embed-container iframe,
+    .video-embed-container video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    /* ===== FULL WIDTH IMAGE WITH CAPTION ===== */
+    .full-figure {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .full-figure img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .full-figure img:hover {
+      transform: scale(1.01);
+    }
+
+    .img-caption {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ===== 2-COLUMN & 3-COLUMN GALLERY WITH CAPTIONS ===== */
+    .captioned-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .captioned-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .captioned-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .captioned-item img:hover {
+      transform: scale(1.02);
+    }
+
+    /* ===== STAGE PAIRS (Before → After / Step → Step) ===== */
+    .stage-pairs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      margin-top: 2rem;
+    }
+
+    .stage-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .stage-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .stage-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .stage-item img:hover {
+      transform: scale(1.02);
+    }
+
+    .stage-caption {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .stage-arrow {
+      font-size: 2.2rem;
+      color: var(--accent);
+      font-weight: 300;
+      user-select: none;
+    }
+
+    /* ===== BEAT CARDS (For Level Beats & LD Techniques) ===== */
+    .beat-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .beat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 1.8rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+ .beat-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #000;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+    .beat-card img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .beat-card img:hover {
+      transform: scale(1.02);
+    }
+
+    .beat-card-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.7rem;
+      color: var(--text-primary);
+    }
+
+    .beat-card-info p {
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+    }
+
+    .lightbox-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 8px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 40px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: 300;
+      cursor: pointer;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .stage-pair {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .stage-arrow {
+        transform: rotate(90deg);
+        text-align: center;
+      }
+
+      .beat-card {
+        grid-template-columns: 1fr;
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="project-page">
+
+  <!-- ===== BACK LINK ===== -->
+  <a href="../index.html#work" class="back-link">
+    <span class="back-arrow">←</span>
+    <span>Back to Portfolio</span>
+  </a>
+
+  <!-- ================= HERO ================= -->
+  <header class="project-hero">
+    <img src="../images/rooftopscover1.jpg" alt="Project Hero Image" class="project-hero-video"/>
+
+    <div class="project-hero-overlay"></div>
+
+    <div class="project-hero-content">
+      <h1>Rooftops</h1>
+      <p class="project-tagline">Third Person Action Level Blockout</p>
+
+      <div class="project-meta">
+        <span>Solo Project</span>
+        <span>Unreal Engine 5</span>
+        <span>1 Week</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TOP ACTION BUTTONS & QUICK JUMP ================= -->
+  <section class="project-section project-links fade-in" style="padding-top: 50px; padding-bottom: 0; margin-bottom: 2rem !important;">
+    <div class="links-buttons">
+      <a href="#walkthrough" class="btn btn-primary">▶ Watch Walkthrough</a>
+      
+    </div>
+
+    <!-- QUICK JUMP PILLS -->
+    <nav class="toc-nav">
+      <a href="#overview" class="toc-link">Overview</a>
+      <a href="#walkthrough" class="toc-link">Walkthrough</a>
+      <a href="#top-down" class="toc-link">Top-Down Layout</a>
+      <a href="#pre-production" class="toc-link">Pre-Production</a>
+      <a href="#production-1" class="toc-link">Level Gym</a>
+      <a href="#production-2" class="toc-link">Production & Pacing</a>
+      <a href="#what-changed" class="toc-link">What Changed</a>
+      <a href="#level-beats" class="toc-link">Level Beats</a>
+      <a href="#ld-techniques" class="toc-link">LD Techniques</a>
+      
+    </nav>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="project-content">
+<main class="project-content">
+
+    <!-- INTRO SHOWCASE (3 PHOTOS BEFORE OVERVIEW) -->
+    <section class="project-section fade-in" style="margin-bottom: 3.5rem !important;">
+      <div class="intro-showcase-grid">
+        <img src="../images/rooftopscover1.jpg" alt="Blockout Preview 1" class="lightbox-trigger" loading="eager"/>
+        <img src="../images/rooftopscover2.jpg" alt="Blockout Preview 2" class="lightbox-trigger" loading="eager"/>
+        <img src="../images/rooftopscover3.jpg" alt="Blockout Preview 3" class="lightbox-trigger" loading="eager"/>
+<img src="../images/rooftopscover4.jpg" alt="Blockout Preview 3" class="lightbox-trigger" loading="eager"/>
+<img src="../images/after3.jpg" alt="Blockout Preview 3" class="lightbox-trigger" loading="eager"/>
+<img src="../images/before1.jpg" alt="Blockout Preview 3" class="lightbox-trigger" loading="eager"/>
+        
+      </div>
+    </section>
+
+    <!-- 1. OVERVIEW -->
+    <section id="overview" class="project-section fade-in">
+      <h2>1. Overview</h2>
+      <p>
+        A Third-Person Action level blockout inspired by Uncharted, The Last of Us and Resident Evil. The player's primary objective is to infiltrate an enemy controlled area and disable two communication towers.
+      </p>
+
+      <p><strong>Design Goals:</strong></p>
+      <ul class="takeaways-list">
+        <li><p><strong>Clear Objectives & Landmarks:</strong></p> Establish a strong visual goal from the very beginning and reward the player upon completion.</li>
+        
+        <li><p><strong>Readable Gamespace:</strong></p> Design clear affordances (cover, climbable surfaces) so the player can quickly read the space and make informed decisions.</li>
+        <li><strong>Pacing: </strong></p>Create an interesting balance between combat and traversal.</li>
+      </ul>
+    </section>
+
+     <!-- 2. LEVEL WALKTHROUGH -->
+    <section id="walkthrough" class="project-section fade-in">
+      <h2>2. Level Walkthrough</h2>
+      <p>
+        Full playthrough of the level from start to finish.
+      </p>
+
+      <div class="video-embed-container">
+        <!-- Αντικατέστησε το VIDEO_ID με το δικό σου YouTube ID -->
+        <iframe src="https://www.youtube.com/watch?v=er4Rf6gkS4s"
+                title="Level Walkthrough"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- 3. TOP DOWN LAYOUT -->
+    <section id="top-down" class="project-section fade-in">
+      <h2>3. Top-Down Layout</h2>
+      <p>
+        2D overview of the spatial flow, golden path, enemies placement, interactables and key objectives.
+      </p>
+
+      <div class="full-figure">
+        <img src="../images/topdown1.jpg" alt="Annotated Top-Down Map" class="lightbox-trigger" loading="lazy"/>
+        <span class="img-caption">Golden Path, Enemies Placement,Player Start/End and Objectives</span>
+      </div>
+<div class="full-figure">
+        <img src="../images/topdown2.jpg" alt="Annotated Top-Down Map" class="lightbox-trigger" loading="lazy"/>
+        <span class="img-caption">Interior spaces and Cover placements</span>
+      </div>
+<div class="full-figure">
+        <img src="../images/topdown3.jpg" alt="Annotated Top-Down Map" class="lightbox-trigger" loading="lazy"/>
+        <span class="img-caption">Interactables Placement</span>
+      </div>
+    </section>
+
+    <!-- 4. PRE-PRODUCTION -->
+    <section id="pre-production" class="project-section fade-in">
+      <h2>4. Pre-Production</h2>
+
+      <!-- 4A. Narrative Context & Inspirations -->
+      <div class="sub-section" style="margin-top: 1.5rem;">
+        <h3 class="sub-gallery-title" style="margin-top: 0;">Narrative Context</h3>
+        <p>
+          The two rooftop antennas are under enemy control and are broadcasting a signal. This signal maintains their grip on local drones and surveillance systems.Your objective is to reach both antennas and shut them down to disrupt the enemy’s network.
+      </div>
+
+      <!-- 4B. References / Moodboard -->
+      <div class="sub-section">
+        <h3 class="sub-gallery-title">References & Inspirations</h3>
+        <p>
+          Visual and architectural references used to establish scale and structural layout.
+        </p>
+        <div class="captioned-grid">
+          <div class="captioned-item">
+            <img src="../images/pureref.jpg" alt="Reference 1" class="lightbox-trigger" loading="lazy"/>
+           
+          </div>
+          <div class="captioned-item">
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C. Paper Prototype -->
+      <div class="sub-section">
+        <h3 class="sub-gallery-title">Paper Prototype & Initial Sketches</h3>
+        <p>
+          Early 2D sketches exploring connectivity and flow before jumping into the engine. 
+        </p>
+        <div class="full-figure">
+          <img src="../images/earlyproto.jpg" alt="Paper Prototype" class="lightbox-trigger" loading="lazy"/>
+          <span class="img-caption">Initial 2D sketch Layout. Early on seeing the first sketches i decided that i didnt want to make a stricted linear experience but provide the player with choice on deciding which objective to complete first.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRODUCTION 1 (LEVEL GYM) -->
+    <section id="production-1" class="project-section fade-in">
+      <h2>5. Production I — Level Gym & Metrics</h2>
+      <p>
+        Before building the level, I established a metrics gym to test character movement, cover heights and door dimensions.
+      </p>
+
+      <div class="captioned-grid">
+        <div class="captioned-item">
+          <img src="../images/gymrooftops.jpg" alt="Metrics Gym" class="lightbox-trigger" loading="lazy"/>
+          <span class="img-caption">Cover Heights & Doorway Scale</span>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 6. PRODUCTION 2 (MECHANICS, PACING, DECISIONS, STEP-BY-STEP) -->
+    <section id="production-2" class="project-section fade-in">
+      <h2>6. Production II — Mechanics, Pacing & Blockout</h2>
+
+      <!-- 6A. Mechanics -->
+      <div class="sub-section" style="margin-top: 1.5rem;">
+        <h3 class="sub-gallery-title" style="margin-top: 0;">Mechanics & Narrative Cohesion</h3>
+        <p>An experience stands out when gameplay mechanics and narrative context tie together in harmony. Rather than adding features, every mechanic in this blockout was purposefully chosen to support the players core objective: infiltrating the facility and disabling the communication towers.
+        </p>
+<div class="full-figure">
+          <img src="../images/design.jpg" alt="Paper Prototype" class="lightbox-trigger" loading="lazy"/>
+
+      </div>
+
+      <!-- 6B. Pacing Chart / Beat Chart -->
+      <div class="sub-section">
+        <h3 class="sub-gallery-title">Pacing & Beat Chart</h3>
+        <p>
+          Mapping the intensity and gameplay variety across the timeline of the level.
+        </p>
+        <div class="full-figure">
+          <img src="../images/flowchart1.jpg" alt="Pacing Chart" class="lightbox-trigger" loading="lazy"/>
+          <span class="img-caption">Level Beats & Pacing Curve</span>
+        </div>
+      </div>
+
+      <!-- 6C. Key Design Decisions -->
+      <div class="sub-section">
+        <h3 class="sub-gallery-title">Key Design Decisions</h3>
+        <ul class="takeaways-list">
+          <li><strong>I balanced the level's pacing by dividing the experience into distinct beats. After the high-intensity combat beat, I tone down the pace to let the player catch their breath before moving on to the next mission.</li>
+          
+        </ul>
+      </div>
+
+      <!-- 6D. Blockout Step-by-Step -->
+<div class="sub-section">
+  <h3 class="sub-gallery-title">Blockout Step-by-Step Progression</h3>
+  <p>
+    The level blockout developed through the following steps.
+  </p>
+
+  <figure class="blockout-animation">
+    <div class="blockout-animation-frame">
+      <img
+        id="blockout-step-image"
+        class="lightbox-trigger"
+        src="../images/step1.jpg"
+        alt="Blockout progression, step 1 of 8"
+        loading="eager"
+      />
+    </div>
+
+    <figcaption id="blockout-step-caption" class="blockout-animation-caption">
+      Step 1 of 8
+    </figcaption>
+  </figure>
+
+  <div class="blockout-animation-controls">
+    <button
+      type="button"
+      id="blockout-animation-toggle"
+      class="blockout-animation-toggle"
+      aria-label="Pause blockout progression animation"
+      hidden
+    >
+      Pause animation
+    </button>
+  </div>
+</div>
+    </section>
+
+    <!-- 7. WHAT CHANGED (ITERATIONS) -->
+    <section id="what-changed" class="project-section fade-in">
+      <h2>7. What Changed | Playtesting & Iterations</h2>
+      <p>
+        Based on playtesting, several areas were adjusted to fix sightlines, prevent player confusion and improve flow.
+      </p>
+
+      <div class="stage-pairs">
+
+        <!-- ITERATION PAIR 1 -->
+        <div class="stage-pair">
+          <div class="stage-item">
+            <img src="../images/before2.jpg" alt="Before Iteration 1" class="lightbox-trigger" loading="lazy"/>
+            <span class="stage-caption">Before: Not enough information to make an informed decision</span>
+          </div>
+          <div class="stage-arrow">→</div>
+          <div class="stage-item">
+            <img src="../images/after23.jpg" alt="After Iteration 1" class="lightbox-trigger" loading="lazy"/>
+            <span class="stage-caption">After: Better framing and path flow</span>
+          </div>
+        </div>
+
+        <!-- ITERATION PAIR 2 -->
+        <div class="stage-pair">
+          <div class="stage-item">
+            <img src="../images/before3.jpg" alt="Before Iteration 2" class="lightbox-trigger" loading="lazy"/>
+            <span class="stage-caption">Before: Confusing approach. The interior serves no purpose in this design layout.</span>
+          </div>
+          <div class="stage-arrow">→</div>
+          <div class="stage-item">
+            <img src="../images/after3.jpg" alt="After Iteration 2" class="lightbox-trigger" loading="lazy"/>
+            <span class="stage-caption">After: Motivating movement and using the interior as a way to reach the objective.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. LEVEL BEATS -->
+    <section id="level-beats" class="project-section fade-in">
+      <h2>8. Level Beats</h2>
+      <p>
+        Breakdown of the gameplay moments throughout the level.
+      </p>
+
+      <div class="beat-cards">
+
+        <!-- BEAT 1 -->
+        <div class="beat-card">
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="../videos/beat1-1.mp4" type="video/mp4"/>
+          </video>
+          <div class="beat-card-info">
+            <h3>Beat 1: The Arrival & Objective Reveal</h3>
+            <p>In the opening beat of the level, the player is introduced to the objective through environmental composition. This is designed as a safe zone with no immediate threat, allowing the player to take their time, read the space and plan their approach.</p>
+          </div>
+        </div>
+
+        <!-- BEAT 2 -->
+        <div class="beat-card">
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="../videos/beat2-1.mp4" type="video/mp4"/>
+          </video>
+          <div class="beat-card-info">
+            <h3>Beat 2: Combat & Approaching the Objective</h3>
+            <p>Tension escalates in the second beat as the player encounters enemies blocking their path. The gamespace shifts to support combat encounters and dynamic choices as the player fights toward the towers.</p>
+          </div>
+        </div>
+
+        <!-- BEAT 3 -->
+        <div class="beat-card">
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="../videos/beat3-1.mp4" type="video/mp4"/>
+          </video>
+          <div class="beat-card-info">
+            <h3>Beat 3: Objective Completion & Player Reward</h3>
+            <p>After overcoming the challenge and disabling the towers, the pacing slows down. The player is rewarded with an upgrade station to improve their gear, reinforcing the core progression loop and providing a satisfying sense of accomplishment before the next section.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. LEVEL DESIGN TECHNIQUES -->
+    <section id="ld-techniques" class="project-section fade-in">
+      <h2>9. Level Design Techniques</h2>
+      <p>
+        Visual guidance and spatial composition techniques used to subtly direct player attention.
+      </p>
+
+      <div class="beat-cards">
+
+        <div class="beat-card">
+          <img src="../images/vista23.jpg" alt="Framing & Landmarks" class="lightbox-trigger" loading="lazy"/>
+          <div class="beat-card-info">
+            <h3>Framing & Landmarks (Vista)</h3>
+            <p>Through composition, I communicate the main objective to the player. To make the landmarks(goals) stand out, I used contrasting materials to immediately catch the player's attention.</p>
+          </div>
+        </div>
+
+        <div class="beat-card">
+          <img src="../images/affordances.jpg" alt="Affordances" class="lightbox-trigger" loading="lazy"/>
+          <div class="beat-card-info">
+            <h3>Affordances</h3>
+            <p>I used consistent visual affordances to clearly communicate to the player what can and cannot be interacted with (climbable surfaces, cover,door, interactive switches).</p>
+          </div>
+        </div>
+
+        <div class="beat-card">
+          <img src="../images/backtrack.jpg" alt="Loops & Valve Gates" class="lightbox-trigger" loading="lazy"/>
+          <div class="beat-card-info">
+            <h3>Gating & Looping</h3>
+            <p>The level utilizes a central loop structure. Players encounter the locked exit door (hard gate) early on, which establishes the exit path. After disabling the towers, player loops back to this gate rewarding their progress and maintaining a cohesive level flow.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+   
+      </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <span>📧 chmoiras@hotmail.com</span>
+        <a href="https://www.linkedin.com/in/christos-moiras" target="_blank">LinkedIn</a>
+      </div>
+      <p class="copyright">© 2026 Christos Moiras</p>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Expanded view">
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const images = document.querySelectorAll(".lightbox-trigger, .stage-item img, .captioned-item img, .beat-card img, .full-figure img");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const closeBtn = document.querySelector(".lightbox-close");
+
+      images.forEach(img => {
+        img.addEventListener("click", function () {
+          lightbox.style.display = "block";
+          lightboxImg.src = this.src;
+        });
+      });
+
+      closeBtn.addEventListener("click", function () {
+        lightbox.style.display = "none";
+      });
+
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) {
+          lightbox.style.display = "none";
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightbox.style.display = "none";
+        }
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const elements = document.querySelectorAll('.fade-in');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      elements.forEach(el => observer.observe(el));
+    });
+  </script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const image = document.getElementById('blockout-step-image');
+  const caption = document.getElementById('blockout-step-caption');
+  const toggleButton = document.getElementById('blockout-animation-toggle');
+
+  if (!image || !caption || !toggleButton) return;
+
+  const frames = Array.from(
+    { length: 8 },
+    (_, index) => `../images/step${index + 1}.jpg`
+  );
+
+  // Preload τις εικόνες για πιο ομαλή εναλλαγή
+  frames.forEach((src) => {
+    const preloadImage = new Image();
+    preloadImage.src = src;
+  });
+
+  let currentFrame = 0;
+  let animationTimer = null;
+
+  function showFrame(index) {
+    currentFrame = index;
+    image.src = frames[currentFrame];
+    image.alt = `Blockout progression, step ${currentFrame + 1} of ${frames.length}`;
+    caption.textContent = `Step ${currentFrame + 1} of ${frames.length}`;
+  }
+
+  function playAnimation() {
+    if (animationTimer !== null) return;
+
+    animationTimer = window.setInterval(() => {
+      const nextFrame = (currentFrame + 1) % frames.length;
+      showFrame(nextFrame);
+    }, 1200);
+
+    toggleButton.textContent = 'Pause animation';
+    toggleButton.setAttribute(
+      'aria-label',
+      'Pause blockout progression animation'
+    );
+  }
+
+  function pauseAnimation() {
+    window.clearInterval(animationTimer);
+    animationTimer = null;
+
+    toggleButton.textContent = 'Play animation';
+    toggleButton.setAttribute(
+      'aria-label',
+      'Play blockout progression animation'
+    );
+  }
+
+  toggleButton.hidden = false;
+
+  toggleButton.addEventListener('click', () => {
+    if (animationTimer !== null) {
+      pauseAnimation();
+    } else {
+      playAnimation();
+    }
+  });
+
+  // Σεβασμός στη ρύθμιση reduced motion του επισκέπτη
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (!prefersReducedMotion) {
+    playAnimation();
+  } else {
+    toggleButton.textContent = 'Play animation';
+    toggleButton.setAttribute(
+      'aria-label',
+      'Play blockout progression animation'
+    );
+  }
+});
+</script>
+</body>
+</html>
