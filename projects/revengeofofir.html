@@ -7,10 +7,14 @@
   <title>Revenge of Ofir | Christos Moiras</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../style.css"/>
   <link rel="stylesheet" href="../project-page.css"/>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    /* ===== WIP BADGE & HERO ===== */
     .wip-badge {
       display: inline-block;
       margin-top: 1.2rem;
@@ -24,50 +28,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-
-    .wip-section {
-      text-align: center;
-      padding: 6rem 2rem 8rem;
-    }
-
-    .wip-section h2 {
-      font-size: 2rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .wip-section p {
-      max-width: 600px;
-      margin: 0 auto 1rem;
-      line-height: 1.8;
-      opacity: 0.75;
-    }
-
-    .wip-icon {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      opacity: 0.6;
-    }
-
-    .wip-cta {
-      display: inline-block;
-      margin-top: 2rem;
-      padding: 0.75rem 2rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 500;
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-
-    .wip-cta:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    /* ✅ HERO IMAGE */
     .project-hero-image {
       position: absolute;
       inset: 0;
@@ -76,15 +36,230 @@
       object-fit: cover;
       z-index: 0;
     }
+    /* ===== SHOWCASE QUICK JUMP TABS ===== */
+    .showcase-tabs-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .showcase-tab-link {
+      display: inline-block;
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary, #b3b3b3);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .showcase-tab-link:hover {
+      color: #fff;
+      background: rgba(77, 166, 255, 0.12);
+      border-color: var(--accent, #4da6ff);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(77, 166, 255, 0.25);
+    }
+    /* ==========================================================================
+       MINIMAL AREA SHOWCASE (Wide & Large Photos + 2x2 Description Cards)
+       ========================================================================== */
+    .area-showcase {
+      margin-top: 4.5rem;
+      padding-top: 4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      width: 92vw;
+      max-width: 1280px;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      scroll-margin-top: 2rem;
+    }
+    /* 1. Top Row: Title on Left + Large Intro Video on Right */
+    .area-top-row {
+      display: grid;
+      grid-template-columns: 0.55fr 1.45fr;
+      align-items: center;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+    .area-title-wrap h2,
+    .project-section .area-village-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary, #fff);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .area-main-photo {
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0a0a0a;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+    .area-main-photo img,
+    .area-main-photo video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    /* 2. Middle Row: Rationale Paragraph */
+    .area-rationale {
+      margin: 2.5rem 0;
+      max-width: 1050px;
+    }
+    .area-rationale p {
+      font-size: 1.12rem;
+      line-height: 1.85;
+      color: var(--text-secondary, #bdbdbd);
+      margin-bottom: 1rem;
+    }
+    /* 3. Featured Full-Width Large Photo below Paragraph */
+    .area-featured-large {
+      margin: 0 0 3rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0a0a0a;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+    .area-featured-large img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .area-featured-large:hover {
+      border-color: rgba(77, 166, 255, 0.5);
+    }
+    .area-featured-large img:hover {
+      transform: scale(1.015);
+      filter: brightness(1.06);
+    }
+    /* 4. 2x2 Grid for the 4 Photo + Text Cards */
+    .area-details-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .area-detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .area-detail-row:hover {
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(77, 166, 255, 0.35);
+    }
+    .area-thumb {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0a0a0a;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+    .area-thumb img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .area-thumb img:hover {
+      transform: scale(1.03);
+      filter: brightness(1.08);
+    }
+    .area-detail-text h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary, #fff);
+      margin: 0 0 0.75rem 0;
+    }
+    .area-detail-text p {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-secondary, #bdbdbd);
+      margin: 0;
+    }
+    /* ===== VILLAGE DESIGN (Simpler Variant) ===== */
+    .area-village {
+      margin-top: 5.5rem;
+    }
+    .project-section .area-village-title {
+      margin-bottom: 1.5rem;
+    }
+    .area-village .area-rationale {
+      margin: 0 0 2.5rem 0;
+    }
+    .area-village-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .area-village-grid .area-thumb img {
+      aspect-ratio: 16 / 9;
+    }
+    /* ===== WIP / COMING SOON FOOTER SECTION ===== */
+    .wip-section {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .wip-section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .wip-section p {
+      max-width: 600px;
+      margin: 0 auto 0.8rem;
+      line-height: 1.7;
+      opacity: 0.75;
+      font-size: 1rem;
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .area-top-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .area-details-list {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .area-detail-row {
+        gap: 1.25rem;
+        padding: 1.2rem;
+      }
+      .area-village-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body class="project-page">
-
-  <a href="../index.html#projects" class="back-link">
+  <a href="../index.html#work" class="back-link">
     <span class="back-arrow">←</span>
     <span>Back to Portfolio</span>
   </a>
-
   <!-- ===== HERO ===== -->
   <header class="project-hero">
     <img class="project-hero-image" src="../images/logo3.jpg" alt="Revenge of Ofir"/>
@@ -97,80 +272,213 @@
         <span>25 Developers</span>
         <span>RedKit</span>
       </div>
-      <span class="wip-badge"> Work in Progress</span>
+      <span class="wip-badge">In Active Development</span>
     </div>
   </header>
-
   <main class="project-content">
-
-    <!-- ===== OVERVIEW ===== -->
+    <!-- ===== OVERVIEW & MY ROLE (SIDE BY SIDE) ===== -->
     <section class="project-section fade-in">
-      <h2>Overview</h2>
-      <p>
-        Revenge of Ofir is a large-scale fan expansion set in the eastern empire of Ofir.
-        The project introduces a new explorable region and expanded systems built using RedKit.
-      </p>
-    </section>
-
-    <!-- ===== MY ROLE ===== -->
-    <section class="project-section fade-in">
-      <h2>TOP DOWN</h2>
-      <ul class="takeaways-list">
-        <li>Designing and implementing explorable POIs</li>
-        <li>Contributing to the overall open world structure including road networks and POI placement</li>
-        <li>Designing encounters and gameplay sections within the open world</li>
-        <li>Collaborating with quest writers, environment artists and 3D artists</li>
-       
-      </ul>
-    </section>
-
-    <!-- ===== COMING SOON ===== -->
-    <section class="project-section fade-in wip-section">
-      <span class="wip-icon"></span>
-      <h2>Coming Soon</h2>
-      <p>
-        This project is currently in active development.
-        A detailed breakdown will be shared once the project reaches a presentable milestone.
-      </p>
- <p>Looking forward to sharing more in the future!</p>
-
-      <p>
-        Stay tuned or reach out if you'd like to know more.
-      </p>
-      
-      </a>
-    </section>
-
-  </main>
-<!-- END-OF-PAGE PROJECT NAVIGATION -->
-    <div class="project-pagination-wrap">
-      <div class="project-pagination">
-        <!-- Previous Project (Rooftops) -->
-        <a href="rooftops.html" class="pagination-btn prev">
-          <span class="pagination-label">← Previous Project</span>
-          <span class="pagination-title">Rooftops</span>
-        </a>
-
-        <!-- Center: All Projects & Back to Top -->
-        <div class="pagination-center">
-          <a href="../index.html#work" class="pagination-all-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
-            </svg>
-            All Projects
-          </a>
-          <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-            ↑ Back to Top
-          </button>
+      <div class="two-column">
+        <div>
+          <h2>Overview</h2>
+          <p>
+            Revenge of Ofir is a large-scale fan expansion set in the eastern empire of Ofir.
+            The project introduces a new explorable region and expanded systems built using RedKit.
+          </p>
         </div>
-
-        <!-- Next Project (G.B.I) -->
-        <a href="g.b.i.html" class="pagination-btn next">
-          <span class="pagination-label">Next Project →</span>
-          <span class="pagination-title">G.B.I</span>
-        </a>
+        <div>
+          <h2>My Role</h2>
+          <ul class="takeaways-list">
+            <li>Designing and implementing explorable POIs</li>
+            <li>Contributing to the overall open world structure including road networks and POI placement</li>
+            <li>Designing encounters and gameplay sections within the open world</li>
+            <li>Collaborating with quest writers, environment artists and 3D artists</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ===== SHOWCASE INTRO & QUICK JUMP TABS ===== -->
+    <div class="fade-in" style="text-align: center; margin: 4.5rem auto 0; max-width: 800px;">
+      <h2 style="font-size: clamp(1.3rem, 2.5vw, 1.7rem); font-weight: 600; color: var(--text-primary, #fff); letter-spacing: -0.01em; margin: 0;">
+        A showcase of my work from the project so far
+      </h2>
+      <div style="width: 44px; height: 3px; background: var(--accent, #4da6ff); margin: 1rem auto 0; border-radius: 2px;"></div>
+      
+      <!-- Quick Navigation Tabs -->
+      <div class="showcase-tabs-nav">
+        <a href="#mausoleum" class="showcase-tab-link">Mausoleum</a>
+        <a href="#village-design" class="showcase-tab-link">Village Design</a>
       </div>
     </div>
+    <!-- ==========================================================================
+         AREA 01: MAUSOLEUM
+         ========================================================================== -->
+    <section id="mausoleum" class="project-section area-showcase fade-in">
+      <!-- 1. Πάνω μέρος: Τίτλος αριστερά + Local Video δεξιά -->
+      <div class="area-top-row">
+        <div class="area-title-wrap">
+          <h2>Mausoleum</h2>
+        </div>
+        <figure class="area-main-photo">
+          <video controls playsinline preload="metadata" poster="../images/ma6.jpg">
+            <source src="../videos/mausoleum.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </figure>
+      </div>
+      <!-- 2. Μέση: Παράγραφος & Bullet Points με το σκεπτικό σου για το Area -->
+      <div class="area-rationale">
+        <p>
+          In this section, Geralt is heading toward an ancient mausoleum to confront a Djinn and lift a dark curse. I was tasked with designing this compact transitional area, and my primary goal was to transform a simple walk toward the objective into an engaging traversal experience.
+        </p>
+        <p style="color: #fff; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.8rem;">
+          Design Goals &amp; Implementation:
+        </p>
+        <ul class="takeaways-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <strong style="color: #fff;">Misdirection (Path Denial):</strong> At first, players clearly spot the mausoleum in the distance, but the direct road ahead is blocked. This forces the player to engage with the environment and find an alternative route.
+          </li>
+          <li>
+            <strong style="color: #fff;">Verticality &amp; World-Building:</strong> I added small platforming sections for Geralt to mantle, breaking up the flat movement and reinforcing the rugged Ofieri terrain. Fallen rocks and ancient debris were placed to enhance the believability and atmosphere of the area.
+          </li>
+          <li>
+            <strong style="color: #fff;">Exploration &amp; Reward:</strong> I included an optional side path to encourage curiosity, rewarding the player with a scenic vista to appreciate the world.
+          </li>
+        </ul>
+        <p>
+          By layering these details, I turned a short traversal section into an interactive and memorable journey toward the main objective.
+        </p>
+      </div>
+      <!-- 3. Κάτω από την παράγραφο: 1 Μεγάλη Full-Width Φωτογραφία -->
+      <figure class="area-featured-large">
+        <img src="../images/ma5.jpg" alt="" />
+      </figure>
+      <!-- 4. Από κάτω της: Οι 4 φωτογραφίες σε 2x2 grid με κείμενο κάτω από την καθεμία -->
+      <div class="area-details-list">
+        <!-- Φωτογραφία 1 + Κείμενο -->
+        <div class="area-detail-row">
+          <figure class="area-thumb">
+            <img src="../images/ma1.jpg" alt="" />
+          </figure>
+          <div class="area-detail-text">
+            <h3>Misdirection (Path Denial)</h3>
+            <p>
+              At first, players clearly spot the mausoleum in the distance, but the direct road ahead is blocked. This forces the player to engage with the environment and find an alternative route.
+            </p>
+          </div>
+        </div>
+        <!-- Φωτογραφία 2 + Κείμενο -->
+        <div class="area-detail-row">
+          <figure class="area-thumb">
+            <img src="../images/ma2.jpg" alt="" />
+          </figure>
+          <div class="area-detail-text">
+            <h3>Verticality &amp; World-Building</h3>
+            <p>
+              I added small platforming sections for Geralt to mantle and narrow spaces to traverse, breaking up the flat movement and reinforcing the rugged Ofieri terrain. Fallen rocks and debris were placed to enhance the believability and atmosphere of the area.
+            </p>
+          </div>
+        </div>
+        <!-- Φωτογραφία 3 + Κείμενο -->
+        <div class="area-detail-row">
+          <figure class="area-thumb">
+            <img src="../images/ma3.jpg" alt="" />
+          </figure>
+          <div class="area-detail-text">
+            <h3>Exploration &amp; Reward</h3>
+            <p>
+              I included an optional side path to encourage curiosity, rewarding the player with a scenic vista to appreciate the world.
+            </p>
+          </div>
+        </div>
+        <!-- Φωτογραφία 4 + Κείμενο -->
+        <div class="area-detail-row">
+          <figure class="area-thumb">
+            <img src="../images/maref.jpg" alt="" />
+          </figure>
+          <div class="area-detail-text">
+            <h3>References &amp; Inspirations</h3>
+            <p>
+              Visual references used to establish scale and structural layout.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================================================
+         AREA 02: VILLAGE DESIGN (Simpler Variant)
+         ========================================================================== -->
+    <section id="village-design" class="project-section area-showcase area-village fade-in">
+      <!-- 1. Τίτλος -->
+      <h2 class="area-village-title">Village Design</h2>
+      <!-- 2. Παράγραφος & Bullet Points με το σκεπτικό σου για το Village -->
+      <div class="area-rationale">
+        <p>
+          I was tasked with designing one of the villages that Geralt visits during his journey. Before blocking out the space, I researched historical village layouts to ensure the environment felt authentic and grounded.
+        </p>
+        <p>
+          To let world-building drive the level design, I started by asking key questions: <em>Why does this village exist? How do the locals sustain themselves? Who rules the area, and what is its history?</em>
+        </p>
+        <p style="color: #fff; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.8rem;">
+          Spatial Layout &amp; Zoning:
+        </p>
+        <ul class="takeaways-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <strong style="color: #fff;">Central Landmark &amp; Navigation:</strong> I placed a bridge right in the center of the village to serve as a primary landmark and a point of orientation for the player.
+          </li>
+          <li>
+            <strong style="color: #fff;">Zoning:</strong> The bridge naturally divides the village into two distinct sections, allowing me to create social hierarchies on each side while maintaining believability.
+          </li>
+          <li>
+            <strong style="color: #fff;">Points of Interest (POIs):</strong> Based on the village's economy and hierarchy, I strategically placed locations such as the inn, the mill, and the local ruler’s residence—into their respective districts so the layout makes logical and navigational sense.
+          </li>
+        </ul>
+      </div>
+      <!-- 3. 4 φωτογραφίες σε 2x2 grid -->
+      <div class="area-village-grid">
+        <figure class="area-thumb">
+          <img src="../images/villagebefore.jpg" alt="" />
+        </figure>
+        <figure class="area-thumb">
+          <img src="../images/villagebefore2.jpg" alt="" />
+        </figure>
+        <figure class="area-thumb">
+          <img src="../images/topdownvillage1.jpg" alt="" />
+        </figure>
+        <figure class="area-thumb">
+          <img src="../images/topdownvillage2.jpg" alt="" />
+        </figure>
+      </div>
+    </section>
+  </main>
+  <!-- ===== END-OF-PAGE PROJECT NAVIGATION ===== -->
+  <div class="project-pagination-wrap">
+    <div class="project-pagination">
+      <!-- Previous Project (Rooftops) -->
+      <a href="rooftops.html" class="pagination-btn prev">
+        <span class="pagination-label">← Previous Project</span>
+        <span class="pagination-title">Rooftops</span>
+      </a>
+      <!-- Center: All Projects & Back to Top -->
+      <div class="pagination-center">
+        <a href="../index.html#work" class="pagination-all-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+          </svg>
+          All Projects
+        </a>
+        <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+          ↑ Back to Top
+        </button>
+      </div>
+      <!-- Next Project (G.B.I) -->
+      <a href="g.b.i.html" class="pagination-btn next">
+        <span class="pagination-label">Next Project →</span>
+        <span class="pagination-title">G.B.I</span>
+      </a>
+    </div>
+  </div>
+  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="footer-content">
       <div class="footer-links">
@@ -180,7 +488,8 @@
       <p class="copyright">© 2026 Christos Moiras</p>
     </div>
   </footer>
-
+  <!-- Global Portfolio Script (Includes Lightbox Zoom) -->
+  <script src="../script.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const elements = document.querySelectorAll('.fade-in');
