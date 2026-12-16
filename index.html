@@ -19,7 +19,6 @@
     </div>
   </div>
 </nav>
-
 <header class="hero">
   <canvas id="dustCanvas"></canvas>
   <div class="hero-content">
@@ -55,7 +54,6 @@
     </div>
   </div>
 </header>
-
 <main>
 <!-- ================= WORK ================= -->
 <section id="work" class="compact-section">
@@ -139,7 +137,6 @@
     </a>
   </div>
 </section>
-
 <!-- ================= ABOUT & MOTTO ================= -->
 <style>
   .about-container {
@@ -190,6 +187,8 @@
     margin: 0 !important;
     text-align: left;
   }
+
+  /* SPIDER-VERSE "OPEN TO WORK" BADGE (CYAN & NEON GLOW) */
   .availability-badge {
     display: inline-flex;
     align-items: center;
@@ -198,191 +197,36 @@
     border-radius: 50px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #b8f5cd;
-    background: rgba(46, 204, 113, 0.1);
-    border: 1px solid rgba(46, 204, 113, 0.28);
+    color: #00f0ff;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.32);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.12);
   }
   .availability-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #2ecc71;
-    box-shadow: 0 0 8px #2ecc71;
+    background: #00f0ff;
+    box-shadow: 0 0 8px #00f0ff;
+    animation: spiderPulse 2.2s infinite ease-in-out;
   }
+  @keyframes spiderPulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 6px #00f0ff;
+    }
+    50% {
+      transform: scale(1.25);
+      box-shadow: 0 0 12px #00f0ff;
+    }
+  }
+
   .about-text p {
     font-size: 1.05rem;
     line-height: 1.8;
     color: var(--text-secondary, #bdbdbd);
     margin-bottom: 1rem;
     text-align: left;
-  }
-  /* Skills / Pills */
-  .about-skills {
-    margin-top: 1.8rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .skill-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .skill-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #fff;
-    margin-right: 0.4rem;
-    min-width: 110px;
-  }
-  .skill-pill {
-    padding: 0.3rem 0.85rem;
-    border-radius: 50px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: #d8d8d8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  /* ================= LEAP OF FAITH ANIMATION ================= */
-  .leap-wrapper {
-    max-width: 1050px;
-    margin: 2.5rem auto 0;
-    padding: 0 1.5rem;
-    box-sizing: border-box;
-  }
-  .leap-scene {
-    position: relative;
-    width: 100%;
-    height: 230px;
-    border-radius: 16px;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 85%, #1b1947 0%, #0b0c1e 55%, #05050a 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: 1.5rem 2.2rem;
-    box-sizing: border-box;
-  }
-  .leap-scene::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 10px 10px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .inverted-city {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 115px;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .speed-lines {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .speed-line {
-    position: absolute;
-    top: -80px;
-    width: 2px;
-    height: 70px;
-    border-radius: 2px;
-    background: linear-gradient(to bottom, transparent, rgba(77, 166, 255, 0.6), transparent);
-    animation: fallLine 1.8s linear infinite;
-  }
-  .speed-line.crimson {
-    background: linear-gradient(to bottom, transparent, rgba(255, 42, 109, 0.65), transparent);
-  }
-  .speed-line:nth-child(1) { left: 12%; animation-duration: 1.4s; animation-delay: 0.1s; }
-  .speed-line:nth-child(2) { left: 26%; animation-duration: 1.9s; animation-delay: 0.6s; }
-  .speed-line:nth-child(3) { left: 44%; animation-duration: 1.2s; animation-delay: 0.3s; }
-  .speed-line:nth-child(4) { left: 58%; animation-duration: 1.6s; animation-delay: 0.8s; }
-  .speed-line:nth-child(5) { left: 74%; animation-duration: 1.3s; animation-delay: 0.2s; }
-  .speed-line:nth-child(6) { left: 88%; animation-duration: 1.7s; animation-delay: 0.5s; }
-
-  @keyframes fallLine {
-    0% { transform: translateY(-80px); opacity: 0; }
-    30% { opacity: 1; }
-    100% { transform: translateY(320px); opacity: 0; }
-  }
-
-  .jumper-wrap {
-    position: absolute;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%);
-    width: 95px;
-    height: 95px;
-    z-index: 3;
-    animation: floatLeap 3.2s ease-in-out infinite;
-  }
-  .jumper-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 0 12px rgba(77, 166, 255, 0.35));
-  }
-  .glitch-cyan {
-    transform: translate(-2.5px, 1.5px);
-    fill: #00f0ff;
-    opacity: 0.75;
-    transition: transform 0.3s ease;
-  }
-  .glitch-red {
-    transform: translate(2.5px, -1.5px);
-    fill: #ff2a6d;
-    opacity: 0.75;
-    transition: transform 0.3s ease;
-  }
-  .leap-scene:hover .glitch-cyan {
-    transform: translate(-5px, 2.5px);
-  }
-  .leap-scene:hover .glitch-red {
-    transform: translate(5px, -2.5px);
-  }
-  @keyframes floatLeap {
-    0%, 100% { transform: translate(-50%, 0px) rotate(-4deg); }
-    50% { transform: translate(-50%, -12px) rotate(3deg); }
-  }
-
-  .leap-text-box {
-    position: relative;
-    z-index: 4;
-    text-align: left;
-    max-width: 360px;
-  }
-  .leap-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: #ff2a6d;
-    margin-bottom: 0.3rem;
-  }
-  .leap-quote {
-    font-size: clamp(1.05rem, 2vw, 1.3rem);
-    font-weight: 700;
-    font-style: italic;
-    color: #ffffff;
-    margin: 0;
-    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
   }
 
   /* Responsive Breakpoints */
@@ -403,31 +247,8 @@
     .about-text p {
       text-align: center;
     }
-    .skill-row {
-      justify-content: center;
-    }
-    .skill-label {
-      width: 100%;
-      margin-right: 0;
-      margin-bottom: 0.2rem;
-    }
-    .leap-scene {
-      height: 250px;
-      justify-content: center;
-      text-align: center;
-      padding: 1.2rem;
-    }
-    .leap-text-box {
-      text-align: center;
-    }
-    .jumper-wrap {
-      bottom: 78px;
-      width: 80px;
-      height: 80px;
-    }
   }
 </style>
-
 <section id="about" class="compact-section">
   <div class="about-container">
     <div class="about-grid">
@@ -435,8 +256,7 @@
       <div class="about-photo-wrap">
         <img src="images/me.jpg" alt="Christos Moiras - Level Designer" loading="lazy" />
       </div>
-
-      <!-- Δεξιά: Τίτλος, Κείμενο & Skills -->
+      <!-- Δεξιά: Τίτλος, Badge & Κείμενο -->
       <div class="about-text">
         <div class="about-header">
           <h2 class="section-title">About Me</h2>
@@ -446,235 +266,214 @@
           </span>
         </div>
         <p>
-          Hello, my name is Christos and I specialize in Level Design. My design philosophy is to create gamespaces where players spend more time having fun and less time figuring out how to use the spaces. I love the art of level design and how it can guide players, shape their emotions and elevate the overall gameplay experience. I am meticulous with details in my design work and am always pushing myself to learn, iterate and evolve my craft.
+          Hello, my name is Christos and I specialize in Level Design. My design philosophy is to create gamespaces where players spend more time having fun and less time figuring out how to use the spaces. I love the art of level design and how it can guide players, shape their emotions and elevate the overall gameplay experience. I am meticulous with details in my design work and I'm always pushing myself to learn, iterate and evolve my craft.
         </p>
         <p>
-          Through my education at Futuregames, I have gained the practical skills, industry mindset, and hands on team experience needed to thrive in a professional production environment. I am driven by a constant desire to contribute to creative and memorable games.
+          Through my education at Futuregames, I have gained the practical skills, industry mindset and hands on team experience needed to thrive in a professional production environment. I am driven by a constant desire to contribute to creative and memorable games.
         </p>
-        
-        
-          </div>
-        </div>
       </div>
     </div>
   </div>
 
- <!-- ================= LEAP OF FAITH ANIMATION (SLEEK & SLIM) ================= -->
-<style>
-  .leap-wrapper {
-    /* Πιο μαζεμένο πλάτος */
-    max-width: 850px;
-    margin: 2rem auto 0;
-    padding: 0 1.5rem;
-  }
-  .leap-scene {
-    position: relative;
-    width: 100%;
-    /* Πραγματικά λεπτό strip (115px) */
-    height: 115px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 85%, #1b1947 0%, #0b0c1e 55%, #05050a 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.8rem 1.8rem;
-    box-sizing: border-box;
-  }
-  /* Subtle Comic Halftone Dots Overlay */
-  .leap-scene::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 10px 10px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  /* Upside-Down City Skyline at Top (Λεπτή γραμμή οριζόντων) */
-  .inverted-city {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 48px;
-    z-index: 2;
-    pointer-events: none;
-  }
-  /* Speed Lines (Πολύ αργά & διακριτικά) */
-  .speed-lines {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .speed-line {
-    position: absolute;
-    top: -50px;
-    width: 1.5px;
-    height: 40px;
-    border-radius: 2px;
-    background: linear-gradient(to bottom, transparent, rgba(77, 166, 255, 0.55), transparent);
-    animation: fallLine 4.5s linear infinite;
-  }
-  .speed-line.crimson {
-    background: linear-gradient(to bottom, transparent, rgba(255, 42, 109, 0.6), transparent);
-  }
-  .speed-line:nth-child(1) { left: 12%; animation-duration: 4.2s; animation-delay: 0.2s; }
-  .speed-line:nth-child(2) { left: 26%; animation-duration: 5.2s; animation-delay: 1.2s; }
-  .speed-line:nth-child(3) { left: 44%; animation-duration: 3.8s; animation-delay: 0.6s; }
-  .speed-line:nth-child(4) { left: 58%; animation-duration: 4.8s; animation-delay: 1.8s; }
-  .speed-line:nth-child(5) { left: 74%; animation-duration: 4.0s; animation-delay: 0.4s; }
-  .speed-line:nth-child(6) { left: 88%; animation-duration: 4.9s; animation-delay: 1.0s; }
-
-  @keyframes fallLine {
-    0% { transform: translateY(-50px); opacity: 0; }
-    30% { opacity: 0.85; }
-    80% { opacity: 0.85; }
-    100% { transform: translateY(180px); opacity: 0; }
-  }
-
-  /* Jumper Silhouette (Κομψό μέγεθος για λεπτό banner) */
-  .jumper-wrap {
-    position: absolute;
-    left: 50%;
-    bottom: 8px;
-    transform: translateX(-50%);
-    width: 54px;
-    height: 54px;
-    z-index: 3;
-    animation: floatLeap 4.5s ease-in-out infinite;
-  }
-  .jumper-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 0 8px rgba(77, 166, 255, 0.3));
-  }
-  .glitch-cyan {
-    transform: translate(-1.5px, 1px);
-    fill: #00f0ff;
-    opacity: 0.75;
-  }
-  .glitch-red {
-    transform: translate(1.5px, -1px);
-    fill: #ff2a6d;
-    opacity: 0.75;
-  }
-  @keyframes floatLeap {
-    0%, 100% { transform: translate(-50%, 0px) rotate(-3deg); }
-    50% { transform: translate(-50%, -6px) rotate(2deg); }
-  }
-
-  /* Motto Text */
-  .leap-text-box {
-    position: relative;
-    z-index: 4;
-    text-align: left;
-    max-width: 320px;
-  }
-  .leap-tag {
-    display: inline-block;
-    font-size: 0.64rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: #ff2a6d;
-    margin-bottom: 0.15rem;
-  }
-  .leap-quote {
-    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
-    font-weight: 700;
-    font-style: italic;
-    color: #ffffff;
-    margin: 0;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-  }
-
-  @media (max-width: 720px) {
-    .leap-scene {
-      height: 135px;
-      justify-content: center;
-      text-align: center;
-      padding: 0.8rem;
+  <!-- ================= LEAP OF FAITH ANIMATION (SLEEK & SLIM) ================= -->
+  <style>
+    .leap-wrapper {
+      max-width: 850px;
+      margin: 2rem auto 0;
+      padding: 0 1.5rem;
     }
-    .leap-text-box {
-      text-align: center;
+    .leap-scene {
+      position: relative;
+      width: 100%;
+      height: 115px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 85%, #1b1947 0%, #0b0c1e 55%, #05050a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.8rem;
+      box-sizing: border-box;
+    }
+    .leap-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 10px 10px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .inverted-city {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 100%;
+      height: 48px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .speed-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .speed-line {
+      position: absolute;
+      top: -50px;
+      width: 1.5px;
+      height: 40px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, transparent, rgba(77, 166, 255, 0.55), transparent);
+      animation: fallLine 4.5s linear infinite;
+    }
+    .speed-line.crimson {
+      background: linear-gradient(to bottom, transparent, rgba(255, 42, 109, 0.6), transparent);
+    }
+    .speed-line:nth-child(1) { left: 12%; animation-duration: 4.2s; animation-delay: 0.2s; }
+    .speed-line:nth-child(2) { left: 26%; animation-duration: 5.2s; animation-delay: 1.2s; }
+    .speed-line:nth-child(3) { left: 44%; animation-duration: 3.8s; animation-delay: 0.6s; }
+    .speed-line:nth-child(4) { left: 58%; animation-duration: 4.8s; animation-delay: 1.8s; }
+    .speed-line:nth-child(5) { left: 74%; animation-duration: 4.0s; animation-delay: 0.4s; }
+    .speed-line:nth-child(6) { left: 88%; animation-duration: 4.9s; animation-delay: 1.0s; }
+    @keyframes fallLine {
+      0% { transform: translateY(-50px); opacity: 0; }
+      30% { opacity: 0.85; }
+      80% { opacity: 0.85; }
+      100% { transform: translateY(180px); opacity: 0; }
     }
     .jumper-wrap {
-      bottom: 44px;
-      width: 48px;
-      height: 48px;
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      z-index: 3;
+      animation: floatLeap 4.5s ease-in-out infinite;
     }
-  }
-</style>
-
-<div class="leap-wrapper">
-  <div class="leap-scene">
-    
-    <!-- 1. Skyline -->
-    <svg class="inverted-city" viewBox="0 0 1200 130" preserveAspectRatio="none">
-      <polygon points="0,0 1200,0 1200,55 1130,55 1130,90 1040,90 1040,45 960,45 960,105 870,105 870,50 780,50 780,85 680,85 680,40 590,40 590,115 510,115 510,50 420,50 420,95 320,95 320,45 230,45 230,85 130,85 130,50 50,50 50,90 0,90" fill="#0a0c1a"/>
-      <polygon points="0,0 1200,0 1200,35 1160,35 1160,75 1090,75 1090,30 1000,30 1000,85 920,85 920,35 830,35 830,110 750,110 750,30 640,30 640,75 560,75 560,128 530,128 500,75 450,75 450,35 370,35 370,105 290,105 290,30 190,30 190,75 110,75 110,35 0,35" fill="#05060d"/>
-      <g fill="#4da6ff" opacity="0.65">
-        <rect x="305" y="45" width="6" height="10"/><rect x="320" y="60" width="6" height="10"/>
-        <rect x="540" y="50" width="5" height="14"/><rect x="550" y="70" width="5" height="14"/>
-        <rect x="765" y="40" width="6" height="12"/><rect x="785" y="65" width="6" height="12"/>
-        <rect x="940" y="50" width="6" height="10"/><rect x="1110" y="35" width="6" height="10"/>
-      </g>
-      <g fill="#ff2a6d" opacity="0.65">
-        <rect x="145" y="40" width="6" height="10"/><rect x="340" y="75" width="6" height="10"/>
-        <rect x="535" y="92" width="5" height="12"/><rect x="800" y="45" width="6" height="10"/>
-        <rect x="975" y="65" width="6" height="10"/>
-      </g>
-    </svg>
-
-    <!-- 2. Speed Lines -->
-    <div class="speed-lines">
-      <span class="speed-line"></span>
-      <span class="speed-line crimson"></span>
-      <span class="speed-line"></span>
-      <span class="speed-line crimson"></span>
-      <span class="speed-line"></span>
-      <span class="speed-line crimson"></span>
-    </div>
-
-    <!-- 3. Silhouette -->
-    <div class="jumper-wrap">
-      <svg class="jumper-svg" viewBox="0 0 100 100">
-        <defs>
-          <g id="leaper">
-            <circle cx="52" cy="24" r="7.5" />
-            <path d="M44,24 Q52,13 60,24 Z" />
-            <path d="M46,31 C42,42 42,52 46,60 L57,58 C60,48 59,39 56,31 Z" />
-            <path d="M45,33 Q33,44 28,55 Q37,54 44,49 Z" />
-            <path d="M56,33 Q68,42 74,52 Q64,52 57,47 Z" />
-            <path d="M45,33 L30,43 L25,39 L42,29 Z" />
-            <path d="M56,33 L72,41 L76,36 L58,29 Z" />
-            <path d="M46,58 L35,66 L41,79 L46,77 L42,67 L51,60 Z" />
-            <path d="M54,58 L64,70 L57,86 L63,88 L71,69 L58,56 Z" />
-          </g>
-        </defs>
-        <use href="#leaper" class="glitch-cyan" />
-        <use href="#leaper" class="glitch-red" />
-        <use href="#leaper" fill="#05060d" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+    .jumper-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 8px rgba(77, 166, 255, 0.3));
+    }
+    .glitch-cyan {
+      transform: translate(-1.5px, 1px);
+      fill: #00f0ff;
+      opacity: 0.75;
+    }
+    .glitch-red {
+      transform: translate(1.5px, -1px);
+      fill: #ff2a6d;
+      opacity: 0.75;
+    }
+    @keyframes floatLeap {
+      0%, 100% { transform: translate(-50%, 0px) rotate(-3deg); }
+      50% { transform: translate(-50%, -6px) rotate(2deg); }
+    }
+    .leap-text-box {
+      position: relative;
+      z-index: 4;
+      text-align: left;
+      max-width: 320px;
+    }
+    .leap-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ff2a6d;
+      margin-bottom: 0.15rem;
+    }
+    .leap-quote {
+      font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+      font-weight: 700;
+      font-style: italic;
+      color: #ffffff;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+    @media (max-width: 720px) {
+      .leap-scene {
+        height: 135px;
+        justify-content: center;
+        text-align: center;
+        padding: 0.8rem;
+      }
+      .leap-text-box {
+        text-align: center;
+      }
+      .jumper-wrap {
+        bottom: 44px;
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+  <div class="leap-wrapper">
+    <div class="leap-scene">
+      
+      <!-- 1. Skyline -->
+      <svg class="inverted-city" viewBox="0 0 1200 130" preserveAspectRatio="none">
+        <polygon points="0,0 1200,0 1200,55 1130,55 1130,90 1040,90 1040,45 960,45 960,105 870,105 870,50 780,50 780,85 680,85 680,40 590,40 590,115 510,115 510,50 420,50 420,95 320,95 320,45 230,45 230,85 130,85 130,50 50,50 50,90 0,90" fill="#0a0c1a"/>
+        <polygon points="0,0 1200,0 1200,35 1160,35 1160,75 1090,75 1090,30 1000,30 1000,85 920,85 920,35 830,35 830,110 750,110 750,30 640,30 640,75 560,75 560,128 530,128 500,75 450,75 450,35 370,35 370,105 290,105 290,30 190,30 190,75 110,75 110,35 0,35" fill="#05060d"/>
+        <g fill="#4da6ff" opacity="0.65">
+          <rect x="305" y="45" width="6" height="10"/><rect x="320" y="60" width="6" height="10"/>
+          <rect x="540" y="50" width="5" height="14"/><rect x="550" y="70" width="5" height="14"/>
+          <rect x="765" y="40" width="6" height="12"/><rect x="785" y="65" width="6" height="12"/>
+          <rect x="940" y="50" width="6" height="10"/><rect x="1110" y="35" width="6" height="10"/>
+        </g>
+        <g fill="#ff2a6d" opacity="0.65">
+          <rect x="145" y="40" width="6" height="10"/><rect x="340" y="75" width="6" height="10"/>
+          <rect x="535" y="92" width="5" height="12"/><rect x="800" y="45" width="6" height="10"/>
+          <rect x="975" y="65" width="6" height="10"/>
+        </g>
       </svg>
+      <!-- 2. Speed Lines -->
+      <div class="speed-lines">
+        <span class="speed-line"></span>
+        <span class="speed-line crimson"></span>
+        <span class="speed-line"></span>
+        <span class="speed-line crimson"></span>
+        <span class="speed-line"></span>
+        <span class="speed-line crimson"></span>
+      </div>
+      <!-- 3. Silhouette -->
+      <div class="jumper-wrap">
+        <svg class="jumper-svg" viewBox="0 0 100 100">
+          <defs>
+            <g id="leaper">
+              <circle cx="52" cy="24" r="7.5" />
+              <path d="M44,24 Q52,13 60,24 Z" />
+              <path d="M46,31 C42,42 42,52 46,60 L57,58 C60,48 59,39 56,31 Z" />
+              <path d="M45,33 Q33,44 28,55 Q37,54 44,49 Z" />
+              <path d="M56,33 Q68,42 74,52 Q64,52 57,47 Z" />
+              <path d="M45,33 L30,43 L25,39 L42,29 Z" />
+              <path d="M56,33 L72,41 L76,36 L58,29 Z" />
+              <path d="M46,58 L35,66 L41,79 L46,77 L42,67 L51,60 Z" />
+              <path d="M54,58 L64,70 L57,86 L63,88 L71,69 L58,56 Z" />
+            </g>
+          </defs>
+          <use href="#leaper" class="glitch-cyan" />
+          <use href="#leaper" class="glitch-red" />
+          <use href="#leaper" fill="#05060d" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+        </svg>
+      </div>
+      <!-- 4. Motto -->
+      <div class="leap-text-box">
+        <span class="leap-tag">Personal Motto</span>
+        <p class="leap-quote">that’s all it is, a leap of faith.</p>
+      </div>
     </div>
-
-    <!-- 4. Motto -->
-    <div class="leap-text-box">
-      <span class="leap-tag">Personal Motto</span>
-      <p class="leap-quote">that’s all it is, a leap of faith.</p>
-    </div>
-
   </div>
-</div>
 </section>
 </main>
-
 <footer id="contact" class="site-footer">
   <div class="footer-content">
     <div class="footer-links">
