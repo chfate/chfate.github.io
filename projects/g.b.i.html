@@ -166,6 +166,13 @@
     .stage-single img:hover {
       transform: scale(1.02);
     }
+    /* ===== PRE-PRODUCTION GRID (3 photos) ===== */
+    .preprod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
     /* ===== YOUTUBE EMBED ===== */
     .walkthrough-video-wrapper {
       margin-top: 2rem;
@@ -201,6 +208,9 @@
       }
       .stage-single {
         max-width: 100%;
+      }
+      .preprod-grid {
+        grid-template-columns: 1fr;
       }
       .project-section {
         margin-bottom: 5rem !important;
@@ -243,9 +253,6 @@
          target="_blank"
          rel="noopener noreferrer"
          class="btn btn-secondary">
-         
-         
-    
          ▶ Watch Trailer
       </a>
     </div>
@@ -272,7 +279,6 @@
         <li>Online multiplayer using Steam's backend</li>
       </ul>
     </section>
-
     <!-- ===== GAME WALKTHROUGH ===== -->
     <section id="game-walkthrough" class="project-section fade-in">
       <h2>Game Walkthrough</h2>
@@ -324,17 +330,25 @@
             <span class="stage-caption">Final Result with Art Pass</span>
           </div>
         </div>
-        <!-- PAIR 3 -->
-        <div class="stage-pair">
-          <div class="stage-item">
-            <img src="../images/BLOCKOUT 2- GOLDEN PATH.jpg" alt="Golden path design" loading="lazy"/>
-            <span class="stage-caption">Golden Path Design</span>
-          </div>
-          <div class="stage-arrow">→</div>
-          <div class="stage-item">
-            <img src="../images/planning3.jpg" alt="2D top-down sketch" loading="lazy"/>
-            <span class="stage-caption">2D Top-Down Sketch</span>
-          </div>
+      </div>
+
+      <!-- PRE-PRODUCTION -->
+      <h3 class="sub-gallery-title">Pre-Production</h3>
+      <div class="gallery-grid preprod-grid">
+        <!-- Photo 1 (moved from above) -->
+        <div class="stage-item">
+          <img src="../images/BLOCKOUT 2- GOLDEN PATH.jpg" alt="Golden path design" loading="lazy"/>
+          <span class="stage-caption">Golden Path Design</span>
+        </div>
+        <!-- Photo 2 (moved from above) -->
+        <div class="stage-item">
+          <img src="../images/planning3.jpg" alt="2D top-down sketch" loading="lazy"/>
+          <span class="stage-caption">2D Top-Down Sketch</span>
+        </div>
+        <!-- Photo 3 - άλλαξε το όνομα αρχείου με τη δική σου 3η φωτογραφία -->
+        <div class="stage-item">
+          <img src="../images/planning2.jpg" alt="" loading="lazy"/>
+          <span class="stage-caption">Design Planning</span>
         </div>
       </div>
     </section>
