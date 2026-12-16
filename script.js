@@ -70,56 +70,97 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ===== 4. HERO DUST PARTICLES =====
-  const canvas = document.getElementById("dustCanvas");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    const particleCount = 50;
-    function resizeCanvas() {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+ /* ==========================================================================
+   SUBTLE SPIDER-VERSE SPEED LINES (Hero Canvas)
+   ========================================================================== */
+const canvas = document.getElementById("dustCanvas");
+if (canvas) {
+  const ctx = canvas.getContext("2d");
+  let streaks = [];
+  const streakCount = 22; // Λίγες γραμμές για καθαρό αποτέλεσμα
+
+  // Χρώματα Miles / Spider-Verse
+  const colorPalette = [
+    { r: 0, g: 240, b: 255 },   // Cyan
+    { r: 255, g: 42, b: 109 },  // Neon Pink / Crimson
+    { r: 77, g: 166, b: 255 }   // Electric Blue
+  ];
+
+  function resizeCanvas() {
+    canvas.width = canvas.parentElement.offsetWidth || window.innerWidth;
+    canvas.height = canvas.parentElement.offsetHeight || 500;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  class SpeedStreak {
+    constructor() {
+      this.reset(true);
     }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-    class Particle {
-      constructor() {
+
+    reset(initial = false) {
+      this.x = Math.random() * canvas.width;
+      this.y = initial ? Math.random() * (canvas.height + 100) - 50 : -80;
+      this.length = Math.random() * 40 + 30;
+      this.width = Math.random() > 0.6 ? 1.5 : 1;
+      // Μειωμένη ταχύτητα για πολύ πιο αργή και ατμοσφαιρική κίνηση:
+      this.speedY = Math.random() * 0.4 + 0.25; 
+      this.color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+      this.maxAlpha = Math.random() * 0.22 + 0.10;
+      this.alpha = initial ? this.maxAlpha * Math.random() : 0;
+      this.fadeIn = true;
+    }
+
+    update() {
+      this.y += this.speedY;
+      if (this.fadeIn) {
+        this.alpha += 0.004; // Πιο αργό fade in
+        if (this.alpha >= this.maxAlpha) this.fadeIn = false;
+      }
+      if (this.y > canvas.height - 70) {
+        this.alpha -= 0.005; // Πιο αργό fade out
+      }
+      if (this.y > canvas.height + 40 || this.alpha <= 0) {
         this.reset();
       }
-      reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedY = Math.random() * 0.3 + 0.1;
-        this.opacity = Math.random() * 0.4 + 0.1;
-      }
-      update() {
-        this.y -= this.speedY;
-        if (this.y < 0) {
-          this.y = canvas.height;
-          this.x = Math.random() * canvas.width;
-        }
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
-        ctx.fill();
-      }
     }
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
+
+    draw() {
+      if (this.alpha <= 0) return;
+
+      // Gradient για να σβήνει μαλακά πάνω και κάτω η γραμμή
+      const grad = ctx.createLinearGradient(this.x, this.y, this.x, this.y + this.length);
+      const { r, g, b } = this.color;
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+      grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${this.alpha})`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+      ctx.beginPath();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = this.width;
+      ctx.moveTo(this.x, this.y);
+      ctx.lineTo(this.x, this.y + this.length);
+      ctx.stroke();
     }
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animate);
-    }
-    animate();
   }
+
+  // Δημιουργία γραμμών
+  streaks = [];
+  for (let i = 0; i < streakCount; i++) {
+    streaks.push(new SpeedStreak());
+  }
+
+  // Animation Loop
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    streaks.forEach((s) => {
+      s.update();
+      s.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
 
   // ===== 5. PROJECT FILTER TABS =====
   const filterBtns = document.querySelectorAll('.filter-btn');
