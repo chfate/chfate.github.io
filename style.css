@@ -251,43 +251,47 @@ section:not(.hero) {
 
 .filter-tabs {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 0;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: fit-content;
+  margin: 0 auto 3rem auto;
+  padding: 0.35rem 0.45rem;
+  /* Frosted Glass εφέ */
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .filter-btn {
-  padding: 0.55rem 1.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50px;
   background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font);
-  font-size: 0.9rem;
+  border: 1px solid transparent;
+  color: #8b8f9e;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  padding: 0.55rem 1.4rem;
+  border-radius: 40px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
 }
 
+/* Hover στο ανενεργό κουμπί */
 .filter-btn:hover {
-  color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
 }
 
+/* Ενεργό Κουμπί (Tactile White Pill) */
 .filter-btn.active {
-  color: var(--bg-primary);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: #0b0c14;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 3px 14px rgba(255, 255, 255, 0.22);
 }
-
-.project-item.hidden {
-  display: none;
-}
-
 /* ===== PROJECT GRID (CENTERED ODD ITEMS) ===== */
 
 .projects-grid {
@@ -317,6 +321,9 @@ section:not(.hero) {
 .project-item:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+.project-item.hidden {
+  display: none !important;
 }
 
 .video-wrapper {
