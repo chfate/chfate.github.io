@@ -561,3 +561,19 @@ section:not(.hero) {
       margin: 0 0 1.5rem 0;
       line-height: 1.1;
     }
+/* ================= SUBTLE SECTION DIVIDER ================= */
+.section-divider {
+  width: 100%;
+  max-width: 900px;
+  height: 1px;
+  margin: 0 auto;
+  /* Σβήνει ομαλά στις άκρες και έχει πολύ χαμηλό opacity στο κέντρο */
+  background: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.12) 50%, 
+    transparent 100%
+  );
+  border: none;
+}
+
