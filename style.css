@@ -512,12 +512,22 @@ section:not(.hero) {
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover εφέ: Φωτίζει το γυαλί, ενισχύει το περίγραμμα και κάνει ένα διακριτικό animation προς τα πίσω (αριστερά) */
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  transform: translateX(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 255, 255, 0.1);
 }
 
 /* ================= SUBTLE SECTION DIVIDER ================= */
