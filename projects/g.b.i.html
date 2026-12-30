@@ -53,40 +53,16 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 16px rgba(77, 166, 255, 0.25);
     }
-    /* ===== LIGHTBOX ===== */
-    .gallery-grid img {
-      cursor: pointer;
+    .gallery-grid img,
+    .stage-item img,
+    .stage-single img {
+      cursor: zoom-in;
       transition: transform 0.3s ease;
     }
-    .gallery-grid img:hover {
+    .gallery-grid img:hover,
+    .stage-item img:hover,
+    .stage-single img:hover {
       transform: scale(1.02);
-    }
-    .lightbox {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      padding-top: 60px;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.95);
-    }
-    .lightbox-content {
-      margin: auto;
-      display: block;
-      max-width: 90%;
-      max-height: 85%;
-      border-radius: 8px;
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 25px;
-      right: 40px;
-      color: #fff;
-      font-size: 40px;
-      font-weight: 300;
-      cursor: pointer;
     }
     /* ===== SECTION BREATHING ROOM ===== */
     .project-section {
@@ -97,13 +73,13 @@
     .project-section + .project-section {
       padding-top: 5rem !important;
     }
-.sub-gallery-title {
-  margin-top: 4rem;
-  margin-bottom: 1.5rem;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
+    .sub-gallery-title {
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
     /* ===== STAGE PAIRS (Blockout → Final) ===== */
     .stage-pairs {
       display: grid;
@@ -126,12 +102,7 @@
       width: 100%;
       height: auto;
       border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.3s ease;
       box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-    }
-    .stage-item img:hover {
-      transform: scale(1.02);
     }
     .stage-caption {
       text-align: center;
@@ -147,7 +118,6 @@
       font-weight: 300;
       user-select: none;
     }
-    /* Single image row (for the last standalone image) */
     .stage-single {
       max-width: 60%;
       margin: 4rem auto 0;
@@ -159,12 +129,7 @@
       width: 100%;
       height: auto;
       border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.3s ease;
       box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-    }
-    .stage-single img:hover {
-      transform: scale(1.02);
     }
     /* ===== PRE-PRODUCTION GRID (3 photos) ===== */
     .preprod-grid {
@@ -179,7 +144,7 @@
     }
     .video-embed {
       position: relative;
-      padding-bottom: 56.25%; /* 16:9 */
+      padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
       border-radius: 14px;
@@ -195,6 +160,94 @@
       border: none;
       border-radius: 14px;
       background: #000;
+    }
+    /* ===== LIGHTBOX WITH ARROWS ===== */
+    #lb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #lb-overlay.open {
+      display: flex;
+    }
+    #lb-img {
+      max-width: 74vw;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+    #lb-meta {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 100001;
+      text-align: center;
+      max-width: 70vw;
+      pointer-events: none;
+    }
+    #lb-cap {
+      color: #e8e8e8;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    #lb-count {
+      margin-top: 0.35rem;
+      color: #9a9a9a;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+    #lb-close,
+    #lb-prev,
+    #lb-next {
+      position: fixed;
+      z-index: 100002;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(12, 12, 12, 0.72);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    #lb-close {
+      top: 18px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 32px;
+    }
+    #lb-prev,
+    #lb-next {
+      top: 50%;
+      width: 58px;
+      height: 58px;
+      margin-top: -29px;
+      border-radius: 50%;
+      font-size: 42px;
+      padding-bottom: 4px;
+    }
+    #lb-prev { left: 22px; }
+    #lb-next { right: 22px; }
+    #lb-close:hover,
+    #lb-prev:hover,
+    #lb-next:hover {
+      background: #4da6ff;
+      border-color: #4da6ff;
+      color: #000;
     }
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
@@ -214,6 +267,26 @@
       }
       .project-section {
         margin-bottom: 5rem !important;
+      }
+      #lb-img {
+        max-width: 86vw;
+        max-height: 70vh;
+      }
+      #lb-prev,
+      #lb-next {
+        width: 44px;
+        height: 44px;
+        margin-top: -22px;
+        font-size: 30px;
+      }
+      #lb-prev { left: 10px; }
+      #lb-next { right: 10px; }
+      #lb-close {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
       }
     }
   </style>
@@ -235,7 +308,6 @@
       <p class="project-tagline">Two Player CO-OP Puzzle Experience</p>
       <div class="project-meta">
         <span>Team Project - 9 Members</span>
-
         <span>7 Weeks</span>
         <span>Unreal Engine 5</span>
       </div>
@@ -292,7 +364,7 @@
         </div>
       </div>
     </section>
-    
+
     <!-- ===== MY ROLE ===== -->
     <section id="my-role" class="project-section fade-in">
       <h2>My Role</h2>
@@ -332,21 +404,17 @@
           </div>
         </div>
       </div>
-
       <!-- PRE-PRODUCTION -->
       <h3 class="sub-gallery-title">Pre-Production</h3>
       <div class="gallery-grid preprod-grid">
-        <!-- Photo 1 (moved from above) -->
         <div class="stage-item">
           <img src="../images/BLOCKOUT 2- GOLDEN PATH.jpg" alt="Golden path design" loading="lazy"/>
           <span class="stage-caption">Golden Path Design</span>
         </div>
-        <!-- Photo 2 (moved from above) -->
         <div class="stage-item">
           <img src="../images/planning3.jpg" alt="2D top-down sketch" loading="lazy"/>
           <span class="stage-caption">2D Top-Down Sketch</span>
         </div>
-        <!-- Photo 3 - άλλαξε το όνομα αρχείου με τη δική σου 3η φωτογραφία -->
         <div class="stage-item">
           <img src="../images/planning2.jpg" alt="" loading="lazy"/>
           <span class="stage-caption">Design Planning</span>
@@ -361,33 +429,30 @@
       </p>
     </section>
   </main>
- <!-- END-OF-PAGE PROJECT NAVIGATION -->
-    <div class="project-pagination-wrap">
-      <div class="project-pagination">
-        <!-- Previous Project (Witcher III) -->
-        <a href="revengeofofir.html" class="pagination-btn prev">
-          <span class="pagination-label">← Previous Project</span>
-          <span class="pagination-title">Witcher III: Revenge of Ofir</span>
+  <!-- END-OF-PAGE PROJECT NAVIGATION -->
+  <div class="project-pagination-wrap">
+    <div class="project-pagination">
+      <a href="revengeofofir.html" class="pagination-btn prev">
+        <span class="pagination-label">← Previous Project</span>
+        <span class="pagination-title">Witcher III: Revenge of Ofir</span>
+      </a>
+      <div class="pagination-center">
+        <a href="../index.html#work" class="pagination-all-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+          </svg>
+          All Projects
         </a>
-        <!-- Center: All Projects & Back to Top -->
-        <div class="pagination-center">
-          <a href="../index.html#work" class="pagination-all-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
-            </svg>
-            All Projects
-          </a>
-          <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-            ↑ Back to Top
-          </button>
-        </div>
-        <!-- Next Project (Rooftops) -->
-        <a href="rooftops.html" class="pagination-btn next">
-          <span class="pagination-label">Next Project →</span>
-          <span class="pagination-title">Rooftops</span>
-        </a>
+        <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+          ↑ Back to Top
+        </button>
       </div>
+      <a href="rooftops.html" class="pagination-btn next">
+        <span class="pagination-label">Next Project →</span>
+        <span class="pagination-title">Rooftops</span>
+      </a>
     </div>
+  </div>
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="footer-content">
@@ -398,36 +463,102 @@
       <p class="copyright">© 2026 Christos Moiras</p>
     </div>
   </footer>
-  <!-- LIGHTBOX STRUCTURE -->
-  <div id="lightbox" class="lightbox">
-    <span class="lightbox-close">&times;</span>
-    <img class="lightbox-content" id="lightbox-img">
+
+  <div id="lb-overlay" aria-hidden="true">
+    <img id="lb-img" alt="Enlarged view"/>
+    <button type="button" id="lb-close" aria-label="Close">×</button>
+    <button type="button" id="lb-prev" aria-label="Previous image">‹</button>
+    <button type="button" id="lb-next" aria-label="Next image">›</button>
+    <div id="lb-meta">
+      <div id="lb-cap"></div>
+      <div id="lb-count"></div>
+    </div>
   </div>
+
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const images = document.querySelectorAll(".stage-item img, .stage-single img, .gallery-grid img");
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightbox-img");
-      const closeBtn = document.querySelector(".lightbox-close");
-      images.forEach(img => {
-        img.addEventListener("click", function () {
-          lightbox.style.display = "block";
-          lightboxImg.src = this.src;
+    document.addEventListener('DOMContentLoaded', () => {
+      const images = Array.from(document.querySelectorAll('.stage-item img, .stage-single img, .gallery-grid img'));
+      const overlay = document.getElementById('lb-overlay');
+      const imgEl = document.getElementById('lb-img');
+      const capEl = document.getElementById('lb-cap');
+      const countEl = document.getElementById('lb-count');
+      const prevBtn = document.getElementById('lb-prev');
+      const nextBtn = document.getElementById('lb-next');
+      const closeBtn = document.getElementById('lb-close');
+      if (!images.length || !overlay || !imgEl) return;
+
+      let list = [];
+      let index = 0;
+
+      function captionFor(img) {
+        const item = img.closest('.stage-item, .stage-single');
+        const cap = item && item.querySelector('.stage-caption');
+        return cap ? cap.textContent.trim() : (img.alt || '');
+      }
+
+      function show(nextIndex) {
+        if (!list.length) return;
+        index = (nextIndex + list.length) % list.length;
+        const current = list[index];
+        imgEl.src = current.src;
+        imgEl.alt = current.alt || 'Enlarged view';
+        capEl.textContent = captionFor(current);
+        countEl.textContent = (index + 1) + ' / ' + list.length;
+      }
+
+      function openAt(startIndex, group) {
+        list = group.length > 1 ? group : images;
+        show(startIndex);
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      images.forEach((img) => {
+        img.addEventListener('click', () => {
+          const grid = img.closest('.gallery-grid');
+          const group = grid ? Array.from(grid.querySelectorAll('img')) : images;
+          const start = group.indexOf(img);
+          openAt(start < 0 ? 0 : start, group);
         });
       });
-      closeBtn.addEventListener("click", function () {
-        lightbox.style.display = "none";
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(index - 1);
       });
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) {
-          lightbox.style.display = "none";
-        }
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(index + 1);
       });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          lightbox.style.display = "none";
-        }
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
       });
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+
+      let startX = 0;
+      overlay.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      overlay.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (Math.abs(diff) > 45) show(diff < 0 ? index + 1 : index - 1);
+      }, { passive: true });
     });
   </script>
   <script>

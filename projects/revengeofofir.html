@@ -217,6 +217,35 @@
     .area-village-grid .area-thumb img {
       aspect-ratio: 16 / 9;
     }
+
+    /* ===== NEW: FINAL RESULT SUBSECTION (6 IMAGES) ===== */
+    .village-final-section {
+      margin-top: 5rem;
+      padding-top: 3.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .village-final-section h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary, #fff);
+      margin-bottom: 1.2rem;
+    }
+    .village-final-section p {
+      max-width: 850px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-secondary, #bdbdbd);
+      margin-bottom: 2.5rem;
+    }
+    .village-final-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .village-final-grid .area-thumb {
+      border-radius: 12px;
+    }
+
     /* ===== WIP / COMING SOON FOOTER SECTION ===== */
     .wip-section {
       text-align: center;
@@ -250,6 +279,9 @@
         padding: 1.2rem;
       }
       .area-village-grid {
+        grid-template-columns: 1fr;
+      }
+      .village-final-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -485,6 +517,34 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== 4. FINAL RESULT GRID (6 NEW IMAGES) ===== -->
+      <div class="village-final-section">
+        <h3>From Blockout to Final In-Game Environment</h3>
+        <p>
+          Following the blockout phase, the village was fully realized with environment art, set dressing, and lighting. These final shots highlight how the initial spatial layout, zoning, and navigational flow translated into a complete, atmospheric game space.
+        </p>
+        <div class="village-final-grid">
+          <figure class="area-thumb">
+            <img src="../images/villagefinal1.jpg" alt="" />
+          </figure>
+          <figure class="area-thumb">
+            <img src="../images/villagefinal2.jpg" alt="" />
+          </figure>
+          <figure class="area-thumb">
+            <img src="../images/villagefinal3.jpg" alt="" />
+          </figure>
+          <figure class="area-thumb">
+            <img src="../images/villagefinal4.jpg" alt="" />
+          </figure>
+          <figure class="area-thumb">
+            <img src="../images/villagefinal5.jpg" alt="" />
+          </figure>
+          <figure class="area-thumb">
+            <img src="../images/villagefinal6.jpg" alt="" />
+          </figure>
+        </div>
+      </div>
     </section>
     <!-- ==========================================================================
          AREA 03: ADDITIONAL WORLD CONTRIBUTIONS
@@ -550,7 +610,6 @@
           </div>
         </div>
       </div>
-
     </section>
   </main>
   <!-- ===== END-OF-PAGE PROJECT NAVIGATION ===== -->

@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Level Design Blockout Case Study by Christos Moiras."/>
   <title>Rooftops | Christos Moiras</title>
-
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
   <!-- Global Styles -->
   <link rel="stylesheet" href="../style.css"/>
   <link rel="stylesheet" href="../project-page.css"/>
-
   <style>
     /* ===== SECTION SPACING & BREATHING ROOM ===== */
     .project-section {
@@ -35,7 +32,6 @@
       color: var(--text-primary);
       letter-spacing: -0.01em;
     }
-
     /* ===== QUICK JUMP NAVIGATION (TABLE OF CONTENTS) ===== */
     .toc-nav {
       display: flex;
@@ -63,7 +59,6 @@
       color: #000;
       transform: translateY(-2px);
     }
-
     /* ===== 1. INTRO PHOTO SHOWCASE (WIDE 3 SIDE-BY-SIDE) ===== */
     .intro-showcase-grid {
       display: grid;
@@ -81,7 +76,7 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       border-radius: 10px;
-      cursor: pointer;
+      cursor: zoom-in;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
     }
@@ -89,7 +84,6 @@
       transform: translateY(-4px) scale(1.02);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
-
     /* ===== RESPONSIVE 16:9 VIDEO EMBED ===== */
     .video-embed-container {
       position: relative;
@@ -110,7 +104,6 @@
       border: 0;
       object-fit: cover;
     }
-
     /* ===== FULL WIDTH IMAGE WITH CAPTION ===== */
     .full-figure {
       margin-top: 1.5rem;
@@ -121,7 +114,7 @@
     .full-figure img {
       width: 100%;
       border-radius: 10px;
-      cursor: pointer;
+      cursor: zoom-in;
       transition: transform 0.3s ease;
       box-shadow: 0 8px 30px rgba(0,0,0,0.3);
     }
@@ -136,7 +129,6 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
-
     /* ===== 2-COLUMN & 3-COLUMN GALLERY WITH CAPTIONS ===== */
     .captioned-grid {
       display: grid;
@@ -154,14 +146,13 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       border-radius: 8px;
-      cursor: pointer;
+      cursor: zoom-in;
       transition: transform 0.3s ease;
       box-shadow: 0 8px 25px rgba(0,0,0,0.25);
     }
     .captioned-item img:hover {
       transform: scale(1.02);
     }
-
     /* ===== 2. BLOCKOUT STEP-BY-STEP ANIMATION & BUTTON ===== */
     .blockout-animation {
       width: 100%;
@@ -217,7 +208,6 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(77, 166, 255, 0.3);
     }
-
     /* ===== STAGE PAIRS (Before → After) ===== */
     .stage-pairs {
       display: grid;
@@ -240,7 +230,7 @@
       width: 100%;
       height: auto;
       border-radius: 8px;
-      cursor: pointer;
+      cursor: zoom-in;
       transition: transform 0.3s ease;
       box-shadow: 0 8px 30px rgba(0,0,0,0.25);
     }
@@ -261,7 +251,6 @@
       font-weight: 300;
       user-select: none;
     }
-
     /* ===== 3. SECTION 8: LEVEL BEATS (LARGE FULL-WIDTH CARDS) ===== */
     .beat-cards {
       display: grid;
@@ -293,7 +282,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
     .beat-card img {
-      cursor: pointer;
+      cursor: zoom-in;
       transition: transform 0.3s ease;
     }
     .beat-card img:hover {
@@ -312,8 +301,7 @@
       font-size: 1.05rem;
       line-height: 1.75;
     }
-
-    /* ===== 4. SECTION 9: LD TECHNIQUES (2 SIDE-BY-SIDE + 1 CENTERED BELOW) ===== */
+    /* ===== 4. SECTION 9: LD TECHNIQUES ===== */
     #ld-techniques .beat-cards {
       grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
@@ -324,34 +312,118 @@
       width: calc(50% - 1rem);
       justify-self: center;
     }
-
-    /* ===== LIGHTBOX ===== */
-    .lightbox {
-      display: none;
+    
+    /* ===== LIGHTBOX GALLERY OVERLAY & CONTROLS ===== */
+    .lightbox-overlay {
       position: fixed;
-      z-index: 9999;
-      padding-top: 60px;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.95);
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
     }
     .lightbox-content {
-      margin: auto;
-      display: block;
-      max-width: 90%;
-      max-height: 85%;
+      max-width: 90vw;
+      max-height: 88vh;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .lightbox-img {
+      max-width: 88vw;
+      max-height: 78vh;
+      object-fit: contain;
       border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      transition: opacity 0.15s ease;
+    }
+    .lightbox-caption {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      font-weight: 500;
+      max-width: 800px;
+      line-height: 1.5;
+    }
+    .lightbox-counter {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      color: #888;
+      letter-spacing: 0.08em;
+      font-weight: 600;
     }
     .lightbox-close {
       position: absolute;
-      top: 25px;
-      right: 40px;
+      top: 24px;
+      right: 28px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      font-size: 40px;
-      font-weight: 300;
+      font-size: 28px;
+      line-height: 1;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 100000;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.08);
+    }
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 38px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 6px;
+      transition: all 0.2s ease;
+      z-index: 100000;
+      user-select: none;
+    }
+    .lightbox-prev {
+      left: 28px;
+    }
+    .lightbox-next {
+      right: 28px;
+    }
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: #00f0ff;
+      border-color: #00f0ff;
+      color: #000;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+      transform: translateY(-50%) scale(1.08);
     }
 
     /* ===== RESPONSIVE ===== */
@@ -383,26 +455,30 @@
       .beat-card {
         padding: 1rem;
       }
+      .lightbox-prev, .lightbox-next {
+        width: 44px;
+        height: 44px;
+        font-size: 28px;
+        background: rgba(0,0,0,0.6);
+      }
+      .lightbox-prev { left: 12px; }
+      .lightbox-next { right: 12px; }
+      .lightbox-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 24px; }
     }
   </style>
 </head>
 <body class="project-page">
-
   <!-- ===== BACK LINK ===== -->
   <a href="../index.html#work" class="back-link">
     <span class="back-arrow">←</span>
     <span>Back to Portfolio</span>
   </a>
-
   <!-- ================= HERO (WITH VIDEO) ================= -->
   <header class="project-hero">
     <video class="project-hero-video" autoplay muted loop playsinline poster="../images/rooftopscover1.jpg">
-      <!-- Βάλε εδώ το όνομα του βίντεο που θες να παίζει στο Hero -->
       <source src="../videos/smallclip2hero.mp4" type="video/mp4"/>
     </video>
-
     <div class="project-hero-overlay"></div>
-
     <div class="project-hero-content">
       <h1>Rooftops</h1>
       <p class="project-tagline">Third Person Action Level Blockout</p>
@@ -413,13 +489,11 @@
       </div>
     </div>
   </header>
-
   <!-- ================= TOP ACTION BUTTONS & QUICK JUMP ================= -->
   <section class="project-section project-links fade-in" style="padding-top: 50px; padding-bottom: 0; margin-bottom: 2rem !important;">
     <div class="links-buttons">
       <a href="#walkthrough" class="btn btn-primary">▶ Watch Walkthrough</a>
     </div>
-
     <!-- QUICK JUMP PILLS -->
     <nav class="toc-nav">
       <a href="#overview" class="toc-link">Overview</a>
@@ -433,10 +507,8 @@
       <a href="#ld-techniques" class="toc-link">LD Techniques</a>
     </nav>
   </section>
-
   <!-- ================= MAIN CONTENT ================= -->
   <main class="project-content">
-
     <!-- INTRO SHOWCASE (PHOTOS BEFORE OVERVIEW) -->
     <section class="project-section fade-in" style="margin-bottom: 3.5rem !important;">
       <div class="intro-showcase-grid">
@@ -448,7 +520,6 @@
         <img src="../images/before1.jpg" alt="Blockout Preview 6" class="lightbox-trigger" loading="eager"/>
       </div>
     </section>
-
     <!-- 1. OVERVIEW -->
     <section id="overview" class="project-section fade-in">
       <h2>1. Overview</h2>
@@ -462,7 +533,6 @@
         <li><strong>Pacing:</strong> Create an interesting balance between combat and traversal.</li>
       </ul>
     </section>
-
     <!-- 2. LEVEL WALKTHROUGH -->
     <section id="walkthrough" class="project-section fade-in">
       <h2>2. Level Walkthrough</h2>
@@ -478,7 +548,6 @@
         </iframe>
       </div>
     </section>
-
     <!-- 3. TOP DOWN LAYOUT -->
     <section id="top-down" class="project-section fade-in">
       <h2>3. Top-Down Layout</h2>
@@ -498,11 +567,9 @@
         <span class="img-caption">Interactables Placement</span>
       </div>
     </section>
-
     <!-- 4. PRE-PRODUCTION -->
     <section id="pre-production" class="project-section fade-in">
       <h2>4. Pre-Production</h2>
-
       <!-- 4A. Narrative Context & Inspirations -->
       <div class="sub-section" style="margin-top: 1.5rem;">
         <h3 class="sub-gallery-title" style="margin-top: 0;">Narrative Context</h3>
@@ -510,7 +577,6 @@
           The two rooftop antennas are under enemy control and are broadcasting a signal. This signal maintains their grip on local drones and surveillance systems. Your objective is to reach both antennas and shut them down to disrupt the enemy’s network.
         </p>
       </div>
-
       <!-- 4B. References / Moodboard -->
       <div class="sub-section">
         <h3 class="sub-gallery-title">References & Inspirations</h3>
@@ -518,10 +584,9 @@
           Visual and architectural references used to establish scale and structural layout.
         </p>
         <div class="full-figure">
-          <img src="../images/pureref.jpg" alt="Reference Moodboard" class="lightbox-trigger" loading="lazy"/>
+          <img src="../images/pureref.jpg" alt="References & Inspirations" class="lightbox-trigger" loading="lazy"/>
         </div>
       </div>
-
       <!-- 4C. Paper Prototype -->
       <div class="sub-section">
         <h3 class="sub-gallery-title">Paper Prototype & Initial Sketches</h3>
@@ -534,7 +599,6 @@
         </div>
       </div>
     </section>
-
     <!-- 5. PRODUCTION 1 (LEVEL GYM) -->
     <section id="production-1" class="project-section fade-in">
       <h2>5. Production I — Level Gym & Metrics</h2>
@@ -546,11 +610,9 @@
         <span class="img-caption">Cover Heights & Doorway Scale</span>
       </div>
     </section>
-
     <!-- 6. PRODUCTION 2 (MECHANICS, PACING, DECISIONS, STEP-BY-STEP) -->
     <section id="production-2" class="project-section fade-in">
       <h2>6. Production II — Mechanics, Pacing & Blockout</h2>
-
       <!-- 6A. Mechanics -->
       <div class="sub-section" style="margin-top: 1.5rem;">
         <h3 class="sub-gallery-title" style="margin-top: 0;">Mechanics & Narrative Cohesion</h3>
@@ -561,7 +623,6 @@
           <img src="../images/design.jpg" alt="Mechanics & Narrative Cohesion" class="lightbox-trigger" loading="lazy"/>
         </div>
       </div>
-
       <!-- 6B. Pacing Chart / Beat Chart -->
       <div class="sub-section">
         <h3 class="sub-gallery-title">Pacing & Beat Chart</h3>
@@ -573,7 +634,6 @@
           <span class="img-caption">Level Beats & Pacing Curve</span>
         </div>
       </div>
-
       <!-- 6C. Key Design Decisions -->
       <div class="sub-section">
         <h3 class="sub-gallery-title">Key Design Decisions</h3>
@@ -581,7 +641,6 @@
           <li>I balanced the level's pacing by dividing the experience into distinct beats. After the high-intensity combat beat, I tone down the pace to let the player catch their breath before moving on to the next mission.</li>
         </ul>
       </div>
-
       <!-- 6D. Blockout Step-by-Step -->
       <div class="sub-section">
         <h3 class="sub-gallery-title">Blockout Step-by-Step Progression</h3>
@@ -615,7 +674,6 @@
         </div>
       </div>
     </section>
-
     <!-- 7. WHAT CHANGED (ITERATIONS) -->
     <section id="what-changed" class="project-section fade-in">
       <h2>7. What Changed | Playtesting & Iterations</h2>
@@ -635,7 +693,6 @@
             <span class="stage-caption">After: Better framing and path flow</span>
           </div>
         </div>
-
         <!-- ITERATION PAIR 2 -->
         <div class="stage-pair">
           <div class="stage-item">
@@ -650,7 +707,6 @@
         </div>
       </div>
     </section>
-
     <!-- 8. LEVEL BEATS -->
     <section id="level-beats" class="project-section fade-in">
       <h2>8. Level Beats</h2>
@@ -668,7 +724,6 @@
             <p>In the opening beat of the level, the player is introduced to the objective through environmental composition. This is designed as a safe zone with no immediate threat, allowing the player to take their time, read the space and plan their approach.</p>
           </div>
         </div>
-
         <!-- BEAT 2 -->
         <div class="beat-card">
           <video autoplay muted loop playsinline preload="metadata">
@@ -679,7 +734,6 @@
             <p>Tension escalates in the second beat as the player encounters enemies blocking their path. The gamespace shifts to support combat encounters and dynamic choices as the player fights toward the towers.</p>
           </div>
         </div>
-
         <!-- BEAT 3 -->
         <div class="beat-card">
           <video autoplay muted loop playsinline preload="metadata">
@@ -692,7 +746,6 @@
         </div>
       </div>
     </section>
-
     <!-- 9. LEVEL DESIGN TECHNIQUES -->
     <section id="ld-techniques" class="project-section fade-in">
       <h2>9. Level Design Techniques</h2>
@@ -707,7 +760,6 @@
             <p>Through composition, I communicate the main objective to the player. To make the landmarks (goals) stand out, I used contrasting materials to immediately catch the player's attention.</p>
           </div>
         </div>
-
         <div class="beat-card">
           <img src="../images/affordances.jpg" alt="Affordances" class="lightbox-trigger" loading="lazy"/>
           <div class="beat-card-info">
@@ -715,7 +767,6 @@
             <p>I used consistent visual affordances to clearly communicate to the player what can and cannot be interacted with (climbable surfaces, cover, doors, interactive switches).</p>
           </div>
         </div>
-
         <div class="beat-card">
           <img src="../images/backtrack2.jpg" alt="Loops & Valve Gates" class="lightbox-trigger" loading="lazy"/>
           <div class="beat-card-info">
@@ -725,37 +776,34 @@
         </div>
       </div>
     </section>
-
   </main>
- <!-- END-OF-PAGE PROJECT NAVIGATION -->
-    <div class="project-pagination-wrap">
-      <div class="project-pagination">
-        <!-- Previous Project (G.B.I) -->
-        <a href="g.b.i.html" class="pagination-btn prev">
-          <span class="pagination-label">← Previous Project</span>
-          <span class="pagination-title">G.B.I</span>
+  <!-- END-OF-PAGE PROJECT NAVIGATION -->
+  <div class="project-pagination-wrap">
+    <div class="project-pagination">
+      <!-- Previous Project (G.B.I) -->
+      <a href="g.b.i.html" class="pagination-btn prev">
+        <span class="pagination-label">← Previous Project</span>
+        <span class="pagination-title">G.B.I</span>
+      </a>
+      <!-- Center: All Projects & Back to Top -->
+      <div class="pagination-center">
+        <a href="../index.html#work" class="pagination-all-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+          </svg>
+          All Projects
         </a>
-
-        <!-- Center: All Projects & Back to Top -->
-        <div class="pagination-center">
-          <a href="../index.html#work" class="pagination-all-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
-            </svg>
-            All Projects
-          </a>
-          <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-            ↑ Back to Top
-          </button>
-        </div>
-
-        <!-- Next Project (Witcher III) -->
-        <a href="revengeofofir.html" class="pagination-btn next">
-          <span class="pagination-label">Next Project →</span>
-          <span class="pagination-title">Witcher III: Revenge of Ofir</span>
-        </a>
+        <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+          ↑ Back to Top
+        </button>
       </div>
+      <!-- Next Project (Witcher III) -->
+      <a href="revengeofofir.html" class="pagination-btn next">
+        <span class="pagination-label">Next Project →</span>
+        <span class="pagination-title">Witcher III: Revenge of Ofir</span>
+      </a>
     </div>
+  </div>
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="footer-content">
@@ -766,45 +814,8 @@
       <p class="copyright">© 2026 Christos Moiras</p>
     </div>
   </footer>
-
-  <!-- ================= LIGHTBOX ================= -->
-  <div id="lightbox" class="lightbox">
-    <span class="lightbox-close">&times;</span>
-    <img class="lightbox-content" id="lightbox-img" alt="Expanded view">
-  </div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const images = document.querySelectorAll(".lightbox-trigger, .stage-item img, .captioned-item img, .beat-card img, .full-figure img");
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightbox-img");
-      const closeBtn = document.querySelector(".lightbox-close");
-
-      images.forEach(img => {
-        img.addEventListener("click", function () {
-          lightbox.style.display = "block";
-          lightboxImg.src = this.src;
-        });
-      });
-
-      closeBtn.addEventListener("click", function () {
-        lightbox.style.display = "none";
-      });
-
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) {
-          lightbox.style.display = "none";
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          lightbox.style.display = "none";
-        }
-      });
-    });
-  </script>
-
+  
+  <!-- SCRIPT 1: Fade-in Observer -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const elements = document.querySelectorAll('.fade-in');
@@ -820,34 +831,29 @@
     });
   </script>
 
+  <!-- SCRIPT 2: Blockout Step Progression -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const image = document.getElementById('blockout-step-image');
       const caption = document.getElementById('blockout-step-caption');
       const toggleButton = document.getElementById('blockout-animation-toggle');
       if (!image || !caption || !toggleButton) return;
-
       const frames = Array.from(
         { length: 8 },
         (_, index) => `../images/step${index + 1}.jpg`
       );
-
-      // Preload τις εικόνες για πιο ομαλή εναλλαγή
       frames.forEach((src) => {
         const preloadImage = new Image();
         preloadImage.src = src;
       });
-
       let currentFrame = 0;
       let animationTimer = null;
-
       function showFrame(index) {
         currentFrame = index;
         image.src = frames[currentFrame];
         image.alt = `Blockout progression, step ${currentFrame + 1} of ${frames.length}`;
         caption.textContent = `Step ${currentFrame + 1} of ${frames.length}`;
       }
-
       function playAnimation() {
         if (animationTimer !== null) return;
         animationTimer = window.setInterval(() => {
@@ -855,22 +861,14 @@
           showFrame(nextFrame);
         }, 1200);
         toggleButton.textContent = 'Pause animation';
-        toggleButton.setAttribute(
-          'aria-label',
-          'Pause blockout progression animation'
-        );
+        toggleButton.setAttribute('aria-label', 'Pause blockout progression animation');
       }
-
       function pauseAnimation() {
         window.clearInterval(animationTimer);
         animationTimer = null;
         toggleButton.textContent = 'Play animation';
-        toggleButton.setAttribute(
-          'aria-label',
-          'Play blockout progression animation'
-        );
+        toggleButton.setAttribute('aria-label', 'Play blockout progression animation');
       }
-
       toggleButton.hidden = false;
       toggleButton.addEventListener('click', () => {
         if (animationTimer !== null) {
@@ -879,20 +877,153 @@
           playAnimation();
         }
       });
-
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!prefersReducedMotion) {
         playAnimation();
       } else {
         toggleButton.textContent = 'Play animation';
-        toggleButton.setAttribute(
-          'aria-label',
-          'Play blockout progression animation'
-        );
+        toggleButton.setAttribute('aria-label', 'Play blockout progression animation');
       }
+    });
+  </script>
+
+  <!-- SCRIPT 3: GLOBAL LIGHTBOX WITH NEXT / PREV ARROWS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const imageSelector = '.intro-showcase-grid img, .full-figure img, .stage-item img, .beat-card img, .lightbox-trigger';
+      const images = Array.from(document.querySelectorAll(imageSelector));
+      if (!images.length) return;
+
+      // 1. Δημιουργία Modal στο DOM
+      let overlay = document.querySelector('.lightbox-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'lightbox-overlay';
+        overlay.innerHTML = `
+          <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+          <button class="lightbox-prev" aria-label="Previous image">&#8249;</button>
+          <button class="lightbox-next" aria-label="Next image">&#8250;</button>
+          <div class="lightbox-content">
+            <img class="lightbox-img" src="" alt="Enlarged view"/>
+            <div class="lightbox-caption"></div>
+            <div class="lightbox-counter"></div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+      }
+
+      const imgEl = overlay.querySelector('.lightbox-img');
+      const captionEl = overlay.querySelector('.lightbox-caption');
+      const counterEl = overlay.querySelector('.lightbox-counter');
+      const prevBtn = overlay.querySelector('.lightbox-prev');
+      const nextBtn = overlay.querySelector('.lightbox-next');
+      const closeBtn = overlay.querySelector('.lightbox-close');
+
+      let currentList = [];
+      let currentIndex = 0;
+
+      function getCaption(img) {
+        const parent = img.closest('.full-figure, .stage-item, .beat-card, figure');
+        if (parent) {
+          const cap = parent.querySelector('.img-caption, .stage-caption, figcaption, h3');
+          if (cap) return cap.textContent.trim();
+        }
+        return img.alt || '';
+      }
+
+      function render() {
+        const target = currentList[currentIndex];
+        if (!target) return;
+        imgEl.style.opacity = '0';
+        setTimeout(() => {
+          imgEl.src = target.src;
+          imgEl.alt = target.alt || 'Preview';
+          captionEl.textContent = getCaption(target);
+          counterEl.textContent = `${currentIndex + 1} / ${currentList.length}`;
+          imgEl.style.opacity = '1';
+        }, 120);
+
+        if (currentList.length <= 1) {
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+          counterEl.style.display = 'none';
+        } else {
+          prevBtn.style.display = 'flex';
+          nextBtn.style.display = 'flex';
+          counterEl.style.display = 'block';
+        }
+      }
+
+      function openGallery(list, idx) {
+        currentList = list;
+        currentIndex = idx;
+        render();
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeGallery() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function prev() {
+        if (currentList.length <= 1) return;
+        currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+        render();
+      }
+
+      function next() {
+        if (currentList.length <= 1) return;
+        currentIndex = (currentIndex + 1) % currentList.length;
+        render();
+      }
+
+      // 2. Click Listeners σε όλες τις εικόνες
+      images.forEach((img) => {
+        img.addEventListener('click', () => {
+          const section = img.closest('.project-section') || document.querySelector('.project-content');
+          let group = images;
+          if (section) {
+            const secImages = Array.from(section.querySelectorAll(imageSelector));
+            if (secImages.length > 0) group = secImages;
+          }
+          const idx = group.indexOf(img);
+          openGallery(group, idx !== -1 ? idx : 0);
+        });
+      });
+
+      // 3. Event Listeners για κουμπιά και πλήκτρα
+      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); next(); });
+      closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeGallery(); });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target.classList.contains('lightbox-content')) {
+          closeGallery();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') prev();
+        if (e.key === 'ArrowRight') next();
+      });
+
+      // 4. Touch Swipe σε κινητά
+      let startX = 0;
+      overlay.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      overlay.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (Math.abs(diff) > 45) {
+          if (diff < 0) next();
+          else prev();
+        }
+      }, { passive: true });
     });
   </script>
 </body>
