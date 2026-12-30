@@ -1,167 +1,204 @@
 /* ==========================================================================
    CHRISTOS MOIRAS PORTFOLIO — GLOBAL SCRIPT
+   - Speed Lines on Hero (#dustCanvas) matching Personal Motto (Cyan & Crimson)
+   - Scrollspy for Navbar (Blue line under Home / Work / About Me)
+   - Project Filter Tabs (Featured / All Projects)
+   - Global Dynamic Lightbox Gallery
    ========================================================================== */
+
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* --------------------------------------------------------------------------
-     1. SCROLL FADE-IN OBSERVER
-     -------------------------------------------------------------------------- */
-  const fadeElements = document.querySelectorAll('.fade-in');
-  if (fadeElements.length > 0) {
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    fadeElements.forEach(el => fadeObserver.observe(el));
-  }
+  /* SCROLL FADE-IN */
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
 
   /* --------------------------------------------------------------------------
-     2. HERO & LEAP OF FAITH SPEED LINES (CANVAS)
+     1. HERO SPEED LINES CANVAS (#dustCanvas)
+     Ακριβώς το ίδιο σχέδιο και χρώματα (Cyan + Crimson) με το Personal Motto
      -------------------------------------------------------------------------- */
-  const canvas = document.getElementById('speed-lines-canvas');
+  const canvas = document.getElementById('dustCanvas') || document.getElementById('speed-lines-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let width, height;
     let lines = [];
-    const LINE_COUNT = 38;
+    const LINE_COUNT = 20;
 
     function resize() {
       const parent = canvas.parentElement;
       width = canvas.width = parent ? parent.offsetWidth : window.innerWidth;
       height = canvas.height = parent ? parent.offsetHeight : window.innerHeight;
     }
+
     function createLine() {
+      // 75% Cyan (#4da6ff), 25% Crimson (#ff2a6d) όπως στο Personal Motto
+      const isCrimson = Math.random() > 0.72;
+      const baseColor = isCrimson ? '255, 42, 109' : '77, 166, 255';
+      const opacity = isCrimson ? (Math.random() * 0.4 + 0.3) : (Math.random() * 0.45 + 0.25);
+
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        length: Math.random() * 35 + 20,
-        speedY: Math.random() * 0.4 + 0.25,
-        opacity: Math.random() * 0.35 + 0.1,
-        width: Math.random() * 1.2 + 0.6
+        length: Math.random() * 38 + 22,
+        speedY: Math.random() * 0.12 + 0.08, // Ομαλή πτώση
+        width: Math.random() * 1.2 + 0.8,
+        color: `rgba(${baseColor}, ${opacity})`
       };
     }
+
     function initLines() {
       lines = [];
-      for (let i = 0; i < LINE_COUNT; i++) lines.push(createLine());
+      for (let i = 0; i < LINE_COUNT; i++) {
+        lines.push(createLine());
+      }
     }
+
     function animate() {
       ctx.clearRect(0, 0, width, height);
+
       lines.forEach(l => {
+        // Gradient εφέ (fade in/out στις άκρες όπως στο CSS του motto)
+        const grad = ctx.createLinearGradient(l.x, l.y, l.x, l.y + l.length);
+        grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        grad.addColorStop(0.5, l.color);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
         ctx.beginPath();
         ctx.moveTo(l.x, l.y);
         ctx.lineTo(l.x, l.y + l.length);
-        ctx.strokeStyle = `rgba(0, 240, 255, ${l.opacity})`;
+        ctx.strokeStyle = grad;
         ctx.lineWidth = l.width;
         ctx.lineCap = 'round';
         ctx.stroke();
+
         l.y += l.speedY;
         if (l.y > height) {
           l.y = -l.length;
           l.x = Math.random() * width;
         }
       });
+
       requestAnimationFrame(animate);
     }
-    window.addEventListener('resize', () => { resize(); initLines(); });
+
+    window.addEventListener('resize', () => {
+      resize();
+      initLines();
+    });
+
     resize();
     initLines();
     animate();
   }
 
   /* --------------------------------------------------------------------------
-     3. PROJECT FILTER TABS (INDEX.HTML) - ALL / FEATURED
+     2. NAVBAR SCROLLSPY & ACTIVE TAB (BLUE LINE UNDER HOME / WORK / ABOUT ME)
      -------------------------------------------------------------------------- */
-  const normalize = (value) => (value || '')
-    .toString()
-    .trim()
-    .toLowerCase()
-    .replace(/[_-]+/g, ' ')
-    .replace(/\s+/g, ' ');
+  const homeLink = document.querySelector('.logo') || document.querySelector('.nav-links a[href="#"]') || document.querySelector('.nav-links a[href="#hero"]');
+  const workSec = document.getElementById('work');
+  const aboutSec = document.getElementById('about');
+  const workLink = document.querySelector('.nav-links a[href="#work"]');
+  const aboutLink = document.querySelector('.nav-links a[href="#about"]');
 
-  const filterTabs = Array.from(document.querySelectorAll(
-    '.filter-tab, .filter-btn, .filter-tabs [data-filter], .filter-nav [data-filter], .projects-filter [data-filter], .filter-container [data-filter]'
-  ));
-  const projectItems = Array.from(document.querySelectorAll('.project-item, .project-card'));
+  function updateNavScrollspy() {
+    if (!workSec || !aboutSec || !workLink || !aboutLink) return;
 
-  function applyFilter(rawValue) {
-    const filter = normalize(rawValue);
-    const words = filter.split(' ').filter(Boolean);
-    const isAll = !filter || filter === '*' || words.includes('all');
-    const isFeatured = words.includes('featured');
+    const scrollY = window.scrollY;
+    const navHeight = 70;
+    const workTop = workSec.offsetTop - navHeight - 60;
+    const aboutTop = aboutSec.offsetTop - navHeight - 120;
+    const isAtBottom = (window.innerHeight + scrollY) >= document.documentElement.scrollHeight - 50;
 
-    projectItems.forEach(item => {
-      const categoryAttr = normalize(item.getAttribute('data-category') || '');
-      const tagsAttr = normalize(item.getAttribute('data-tags') || '');
-      const featuredAttr = normalize(item.getAttribute('data-featured') || '');
-      const searchable = `${categoryAttr} ${tagsAttr} ${normalize(item.className || '')}`;
-
-      const isItemFeatured =
-        featuredAttr === 'true' ||
-        featuredAttr === '1' ||
-        featuredAttr === 'yes' ||
-        categoryAttr.split(' ').includes('featured') ||
-        tagsAttr.split(' ').includes('featured') ||
-        item.classList.contains('featured') ||
-        item.querySelector('.featured-badge, .badge-featured') !== null;
-
-      let shouldShow = false;
-      if (isAll) {
-        shouldShow = true;
-      } else if (isFeatured) {
-        shouldShow = isItemFeatured;
-      } else {
-        shouldShow = searchable.includes(filter);
-      }
-
-      if (shouldShow) {
-        item.classList.remove('hidden');
-        item.style.display = '';
-        item.classList.add('visible');
-      } else {
-        item.classList.add('hidden');
-        item.style.display = 'none';
-      }
-    });
-  }
-
-  function activateTab(tabToActivate, value) {
-    filterTabs.forEach(t => t.classList.toggle('active', t === tabToActivate));
-    applyFilter(value);
-  }
-
-  if (filterTabs.length > 0 && projectItems.length > 0) {
-    filterTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const value = tab.getAttribute('data-filter') || tab.textContent || '';
-        activateTab(tab, value);
-      });
-    });
-
-    // Hero button "All Projects" -> activates All tab WITHOUT .click() loop
-    document.querySelectorAll('a[href="#work"], a[href="#projects"]').forEach(btn => {
-      if (!normalize(btn.textContent).includes('all')) return;
-      btn.addEventListener('click', () => {
-        const allTab = filterTabs.find(t =>
-          normalize(t.getAttribute('data-filter') || t.textContent).split(' ').includes('all')
-        );
-        if (allTab) activateTab(allTab, 'all');
-        else applyFilter('all');
-      });
-    });
-
-    // Respect the tab already marked as .active in HTML on page load
-    const initialTab = filterTabs.find(t => t.classList.contains('active'));
-    if (initialTab) {
-      applyFilter(initialTab.getAttribute('data-filter') || initialTab.textContent || 'all');
+    if (isAtBottom || scrollY >= aboutTop) {
+      if (homeLink) homeLink.classList.remove('active');
+      workLink.classList.remove('active');
+      aboutLink.classList.add('active');
+    } else if (scrollY >= workTop) {
+      if (homeLink) homeLink.classList.remove('active');
+      workLink.classList.add('active');
+      aboutLink.classList.remove('active');
+    } else {
+      // Στο Hero / Αρχή: Ενεργοποίηση του Home
+      if (homeLink) homeLink.classList.add('active');
+      workLink.classList.remove('active');
+      aboutLink.classList.remove('active');
     }
   }
 
+  window.addEventListener('scroll', updateNavScrollspy, { passive: true });
+  updateNavScrollspy();
+
+  // Instant active feedback στο κλικ
+  if (homeLink) {
+    homeLink.addEventListener('click', () => {
+      homeLink.classList.add('active');
+      if (workLink) workLink.classList.remove('active');
+      if (aboutLink) aboutLink.classList.remove('active');
+    });
+  }
+
+  if (workLink) {
+    workLink.addEventListener('click', () => {
+      workLink.classList.add('active');
+      if (homeLink) homeLink.classList.remove('active');
+      if (aboutLink) aboutLink.classList.remove('active');
+    });
+  }
+
+  if (aboutLink) {
+    aboutLink.addEventListener('click', () => {
+      aboutLink.classList.add('active');
+      if (homeLink) homeLink.classList.remove('active');
+      if (workLink) workLink.classList.remove('active');
+    });
+  }
+
   /* --------------------------------------------------------------------------
-     4. GLOBAL LIGHTBOX GALLERY
+     3. PROJECT FILTER TABS (FEATURED / ALL PROJECTS)
+     -------------------------------------------------------------------------- */
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+
+  if (filterButtons.length > 0 && projectItems.length > 0) {
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = (btn.getAttribute('data-filter') || '').trim().toLowerCase();
+
+        projectItems.forEach(item => {
+          const category = (item.getAttribute('data-category') || '').trim().toLowerCase();
+
+          if (filter === 'all') {
+            item.classList.remove('hidden');
+          } else if (filter === 'featured') {
+            if (category === 'featured') {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          } else {
+            if (category.includes(filter)) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     4. GLOBAL LIGHTBOX GALLERY (WITH PREV / NEXT CONTROLS)
      -------------------------------------------------------------------------- */
   initGlobalLightbox();
 });
@@ -185,7 +222,7 @@ function initGlobalLightbox() {
 
   const candidateImages = Array.from(document.querySelectorAll(imageSelector)).filter(img => {
     return !img.closest('.site-footer') &&
-           !img.closest('.site-nav') &&
+           !img.closest('.main-nav') &&
            !img.classList.contains('no-lightbox');
   });
 
@@ -285,12 +322,10 @@ function initGlobalLightbox() {
       e.preventDefault();
       const parentSection = img.closest('.project-section') || document.querySelector('.project-content');
       let galleryList = candidateImages;
-
       if (parentSection) {
         const sectionImages = Array.from(parentSection.querySelectorAll(imageSelector));
         if (sectionImages.length > 0) galleryList = sectionImages;
       }
-
       const clickedIndex = galleryList.indexOf(img);
       openLightbox(galleryList, clickedIndex !== -1 ? clickedIndex : 0);
     });
