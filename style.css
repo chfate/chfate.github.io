@@ -1,6 +1,7 @@
 /* ============================================
    CHRISTOS MOIRAS — CLEAN PORTFOLIO
    ============================================ */
+
 :root {
   --bg-primary: #000;
   --bg-secondary: #0a0a0a;
@@ -89,7 +90,7 @@ img, video {
 
 .nav-logo.active::after,
 .nav-logo:hover::after {
-  width: 100%;
+  width: 100% !important;
 }
 
 .nav-links {
@@ -518,6 +519,7 @@ section:not(.hero) {
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
 }
+
 /* ================= SUBTLE SECTION DIVIDER ================= */
 .section-divider {
   display: block;
@@ -535,6 +537,7 @@ section:not(.hero) {
   position: relative;
   z-index: 1;
 }
+
 /* Slim black footer for project pages */
 .project-footer {
   padding: 45px 24px 32px !important;

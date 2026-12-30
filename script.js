@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* --------------------------------------------------------------------------
      2. NAVBAR SCROLLSPY & ACTIVE TAB (BLUE LINE UNDER HOME / WORK / ABOUT ME)
      -------------------------------------------------------------------------- */
-  const homeLink = document.querySelector('.logo') || document.querySelector('.nav-links a[href="#"]') || document.querySelector('.nav-links a[href="#hero"]');
+  const homeLink = document.querySelector('.nav-logo') || document.querySelector('.logo') || document.querySelector('a[href="#"]') || document.querySelector('a[href="#hero"]');
   const workSec = document.getElementById('work');
   const aboutSec = document.getElementById('about');
   const workLink = document.querySelector('.nav-links a[href="#work"]');
@@ -110,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navHeight = 70;
     const workTop = workSec.offsetTop - navHeight - 60;
     const aboutTop = aboutSec.offsetTop - navHeight - 120;
+
     const isAtBottom = (window.innerHeight + scrollY) >= document.documentElement.scrollHeight - 50;
 
     if (isAtBottom || scrollY >= aboutTop) {
@@ -129,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('scroll', updateNavScrollspy, { passive: true });
+  window.addEventListener('load', updateNavScrollspy);
   updateNavScrollspy();
 
   // Instant active feedback στο κλικ
@@ -172,7 +174,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         projectItems.forEach(item => {
           const category = (item.getAttribute('data-category') || '').trim().toLowerCase();
-
           if (filter === 'all') {
             item.classList.remove('hidden');
           } else if (filter === 'featured') {
