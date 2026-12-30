@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx = canvas.getContext('2d');
     let width, height;
     let lines = [];
-    const LINE_COUNT = 20;
+    const LINE_COUNT = 12;
 
     function resize() {
       const parent = canvas.parentElement;
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         x: Math.random() * width,
         y: Math.random() * height,
         length: Math.random() * 38 + 22,
-        speedY: Math.random() * 0.12 + 0.08,
+        speedY: Math.random() * 0.10 + 0.07,
         width: Math.random() * 1.2 + 0.8,
         color: `rgba(255, 255, 255, ${opacity})`
       };
