@@ -38,18 +38,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function createLine() {
-      // 75% Cyan (#4da6ff), 25% Crimson (#ff2a6d) όπως στο Personal Motto
-      const isCrimson = Math.random() > 0.72;
-      const baseColor = isCrimson ? '255, 42, 109' : '77, 166, 255';
-      const opacity = isCrimson ? (Math.random() * 0.4 + 0.3) : (Math.random() * 0.45 + 0.25);
-
+      const opacity = Math.random() * 0.25 + 0.15; // Διακριτικό άσπρο
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         length: Math.random() * 38 + 22,
-        speedY: Math.random() * 0.12 + 0.08, // Ομαλή πτώση
+        speedY: Math.random() * 0.12 + 0.08,
         width: Math.random() * 1.2 + 0.8,
-        color: `rgba(${baseColor}, ${opacity})`
+        color: `rgba(255, 255, 255, ${opacity})`
       };
     }
 
