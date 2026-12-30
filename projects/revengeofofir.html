@@ -15,6 +15,9 @@
       scroll-behavior: smooth;
     }
     /* ===== WIP BADGE & HERO ===== */
+    .project-hero {
+      position: relative; /* Κρατάει την εικόνα hero αυστηρά μέσα στο hero block */
+    }
     .wip-badge {
       display: inline-block;
       margin-top: 1.2rem;
@@ -217,7 +220,6 @@
     .area-village-grid .area-thumb img {
       aspect-ratio: 16 / 9;
     }
-
     /* ===== NEW: FINAL RESULT SUBSECTION (6 IMAGES) ===== */
     .village-final-section {
       margin-top: 5rem;
@@ -245,7 +247,6 @@
     .village-final-grid .area-thumb {
       border-radius: 12px;
     }
-
     /* ===== WIP / COMING SOON FOOTER SECTION ===== */
     .wip-section {
       text-align: center;
@@ -284,6 +285,119 @@
       .village-final-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* ===== LIGHTBOX FIX (Κρυφό στην αρχή, display flex μόνο όταν ανοίγει) ===== */
+    .lightbox-overlay {
+      display: none !important;
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(0, 0, 0, 0.94) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      z-index: 99999 !important;
+      align-items: center !important;
+      justify-content: center !important;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox-overlay.open {
+      display: flex !important;
+      opacity: 1 !important;
+    }
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 88vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    .lightbox-caption {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      text-align: center;
+      max-width: 800px;
+    }
+    .lightbox-counter {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: #888;
+      letter-spacing: 0.08em;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 100000;
+    }
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.08);
+    }
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 4px;
+      transition: all 0.2s ease;
+      z-index: 100000;
+      user-select: none;
+    }
+    .lightbox-prev { left: 24px; }
+    .lightbox-next { right: 24px; }
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: #4da6ff;
+      border-color: #4da6ff;
+      color: #000;
+      transform: translateY(-50%) scale(1.08);
+    }
+    @media (max-width: 720px) {
+      .lightbox-prev, .lightbox-next {
+        width: 42px;
+        height: 42px;
+        font-size: 26px;
+      }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
     }
   </style>
 </head>
@@ -517,7 +631,6 @@
           </div>
         </div>
       </div>
-
       <!-- ===== 4. FINAL RESULT GRID (6 NEW IMAGES) ===== -->
       <div class="village-final-section">
         <h3>From Blockout to Final In-Game Environment</h3>
@@ -585,7 +698,7 @@
             </p>
           </div>
         </div>
- <!-- Φωτογραφία 1 -->
+        <!-- Φωτογραφία 1 -->
         <div class="area-detail-row">
           <figure class="area-thumb">
             <img src="../images/i4.jpg" alt="" />
@@ -603,7 +716,7 @@
             <img src="../images/puzzledesign.jpg" alt="" />
           </figure>
           <div class="area-detail-text">
-            <h3>Puzzle & Key Item Placement</h3>
+            <h3>Puzzle &amp; Key Item Placement</h3>
             <p>
               Designed the puzzle layout and placed the key items around the area to encourage players to explore the space.
             </p>
@@ -649,10 +762,11 @@
       <p class="copyright">© 2027 Christos Moiras</p>
     </div>
   </footer>
-  <!-- Global Portfolio Script (Includes Lightbox Zoom) -->
-  <script src="../script.js"></script>
+
+  <!-- Lightbox & Fade-In Script -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // 1. Fade-in Observer
       const elements = document.querySelectorAll('.fade-in');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -661,8 +775,145 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.08 });
       elements.forEach(el => observer.observe(el));
+
+      // 2. Clickable Multi-Image Lightbox Gallery
+      const candidateImages = Array.from(document.querySelectorAll('.project-content img')).filter(img => {
+        return !img.closest('.site-footer') &&
+               !img.closest('.main-nav') &&
+               !img.classList.contains('project-hero-image') &&
+               !img.classList.contains('no-lightbox');
+      });
+
+      if (candidateImages.length === 0) return;
+
+      let overlay = document.getElementById('global-lightbox-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'global-lightbox-overlay';
+        overlay.className = 'lightbox-overlay';
+        overlay.innerHTML = `
+          <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+          <button class="lightbox-prev" aria-label="Previous image">&#8249;</button>
+          <button class="lightbox-next" aria-label="Next image">&#8250;</button>
+          <div class="lightbox-content">
+            <img class="lightbox-img" src="" alt="Fullscreen Preview" />
+            <div class="lightbox-caption"></div>
+            <div class="lightbox-counter"></div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+      }
+
+      const lightboxImg = overlay.querySelector('.lightbox-img');
+      const captionEl = overlay.querySelector('.lightbox-caption');
+      const counterEl = overlay.querySelector('.lightbox-counter');
+      const closeBtn = overlay.querySelector('.lightbox-close');
+      const prevBtn = overlay.querySelector('.lightbox-prev');
+      const nextBtn = overlay.querySelector('.lightbox-next');
+
+      let currentIndex = 0;
+
+      function getCaption(img) {
+        const parentRow = img.closest('.area-detail-row');
+        if (parentRow) {
+          const title = parentRow.querySelector('.area-detail-text h3');
+          const desc = parentRow.querySelector('.area-detail-text p');
+          if (title && desc) {
+            return `${title.textContent.trim()} — ${desc.textContent.trim()}`;
+          } else if (title) {
+            return title.textContent.trim();
+          }
+        }
+        return img.getAttribute('alt') || '';
+      }
+
+      function updateLightbox() {
+        if (!candidateImages[currentIndex]) return;
+        const currentImg = candidateImages[currentIndex];
+
+        lightboxImg.style.opacity = '0';
+        setTimeout(() => {
+          lightboxImg.src = currentImg.src;
+          lightboxImg.alt = currentImg.alt || 'Preview';
+          captionEl.textContent = getCaption(currentImg);
+          counterEl.textContent = `${currentIndex + 1} / ${candidateImages.length}`;
+          lightboxImg.style.opacity = '1';
+        }, 120);
+
+        if (candidateImages.length <= 1) {
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+          counterEl.style.display = 'none';
+        } else {
+          prevBtn.style.display = 'flex';
+          nextBtn.style.display = 'flex';
+          counterEl.style.display = 'block';
+        }
+      }
+
+      function openLightbox(index) {
+        currentIndex = index;
+        updateLightbox();
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function showNext() {
+        if (candidateImages.length <= 1) return;
+        currentIndex = (currentIndex + 1) % candidateImages.length;
+        updateLightbox();
+      }
+
+      function showPrev() {
+        if (candidateImages.length <= 1) return;
+        currentIndex = (currentIndex - 1 + candidateImages.length) % candidateImages.length;
+        updateLightbox();
+      }
+
+      candidateImages.forEach((img, idx) => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', (e) => {
+          e.preventDefault();
+          openLightbox(idx);
+        });
+      });
+
+      closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target.classList.contains('lightbox-content')) {
+          closeLightbox();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft') showPrev();
+      });
+
+      let touchStartX = 0;
+      overlay.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      overlay.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          if (diff < 0) showNext();
+          else showPrev();
+        }
+      }, { passive: true });
     });
   </script>
 </body>
