@@ -13,52 +13,135 @@
   <link rel="stylesheet" href="../style.css"/>
   <link rel="stylesheet" href="../project-page.css"/>
   <style>
-    /* Lightbox styles */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.90);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease;
-      z-index: 9999;
-    }
-    .lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .lightbox img {
-      max-width: 92%;
-      max-height: 88vh;
-      border-radius: 8px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.6);
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 25px;
-      right: 35px;
-      font-size: 3rem;
-      color: #fff;
-      cursor: pointer;
-      opacity: 0.8;
-    }
-    .lightbox-close:hover {
-      opacity: 1;
-    }
-
-    /* Make all project images clickable */
+    /* Make all project gallery images clickable */
     .gallery-grid img,
     .project-section img {
-      cursor: pointer;
+      cursor: zoom-in;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .gallery-grid img:hover,
     .project-section img:hover {
-      transform: scale(1.04);
+      transform: scale(1.03);
       box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    /* ===== LIGHTBOX GALLERY OVERLAY & CONTROLS ===== */
+    #lb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #lb-overlay.open {
+      display: flex;
+    }
+    #lb-img {
+      max-width: 78vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    #lb-meta {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 100001;
+      text-align: center;
+      max-width: 70vw;
+      pointer-events: none;
+    }
+    #lb-cap {
+      color: #e8e8e8;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    #lb-count {
+      margin-top: 0.35rem;
+      color: #9a9a9a;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+    #lb-close,
+    #lb-prev,
+    #lb-next {
+      position: fixed;
+      z-index: 100002;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 12, 12, 0.72);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      user-select: none;
+    }
+    #lb-close {
+      top: 20px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 30px;
+    }
+    #lb-prev,
+    #lb-next {
+      top: 50%;
+      width: 58px;
+      height: 58px;
+      margin-top: -29px;
+      border-radius: 50%;
+      font-size: 42px;
+      padding-bottom: 4px;
+    }
+    #lb-prev { left: 24px; }
+    #lb-next { right: 24px; }
+    #lb-close:hover,
+    #lb-prev:hover,
+    #lb-next:hover {
+      background: #00f0ff;
+      border-color: #00f0ff;
+      color: #000;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+      transform: scale(1.08);
+    }
+    #lb-prev:hover, #lb-next:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+      #lb-img {
+        max-width: 88vw;
+        max-height: 72vh;
+      }
+      #lb-prev,
+      #lb-next {
+        width: 44px;
+        height: 44px;
+        margin-top: -22px;
+        font-size: 30px;
+      }
+      #lb-prev { left: 10px; }
+      #lb-next { right: 10px; }
+      #lb-close {
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+      }
     }
   </style>
 </head>
@@ -138,8 +221,6 @@
       <ul class="takeaways-list">
         <li>One of the primary challenges I faced was GZDoom's 2.5D architecture, which prevents direct stacking of sectors for multi-story floors due to rendering glitches. My solution was to create a separate sector for the upper floor and use a teleporter to seamlessly transport the player there, effectively resolving multi-level navigation. That solved the problem of having floors and created a sense of verticality that proved vital for the player experience. This taught me a lot about engine limitations and how to think creatively to overcome them.</li>
       </ul>
-      
-      </div>
     </section>
     <!-- ===== PERSONAL EXPERIENCE ===== -->
     <section class="project-section fade-in">
@@ -154,17 +235,17 @@
     <section class="project-section fade-in">
       <h2>Screenshots</h2>
       <div class="gallery-grid" style="margin-top: 2rem;">
-        <img src="../images/1.jpg" alt="Screenshot 1" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/2.jpg" alt="Screenshot 2" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/3.jpg" alt="Screenshot 3" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/4.jpg" alt="Screenshot 4" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/5.jpg" alt="Screenshot 5" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/6.jpg" alt="Screenshot 6" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/7.jpg" alt="Screenshot 7" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/8.jpg" alt="Screenshot 8" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/9.jpg" alt="Screenshot 9" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/10.jpg" alt="Screenshot 10" loading="lazy" class="lightbox-trigger"/>
-        <img src="../images/11.jpg" alt="Screenshot 11" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/1.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/2.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/3.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/4.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/5.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/6.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/7.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/8.jpg" alt="s" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/9.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/10.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
+        <img src="../images/11.jpg" alt="" loading="lazy" class="lightbox-trigger"/>
       </div>
     </section>
   </main>
@@ -179,15 +260,21 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <span class="lightbox-close" id="lightboxClose">×</span>
-    <img id="lightboxImg" src="" alt="">
+  <!-- ===== LIGHTBOX STRUCTURE ===== -->
+  <div id="lb-overlay" aria-hidden="true">
+    <img id="lb-img" alt="Enlarged view"/>
+    <button type="button" id="lb-close" aria-label="Close">×</button>
+    <button type="button" id="lb-prev" aria-label="Previous image">‹</button>
+    <button type="button" id="lb-next" aria-label="Next image">›</button>
+    <div id="lb-meta">
+      <div id="lb-cap"></div>
+      <div id="lb-count"></div>
+    </div>
   </div>
 
+  <!-- SCRIPT 1: Fade-in Observer -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Fade-in animation
       const elements = document.querySelectorAll('.fade-in');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -198,34 +285,91 @@
         });
       }, { threshold: 0.1 });
       elements.forEach(el => observer.observe(el));
+    });
+  </script>
 
-      // Lightbox functionality
-      const triggerImages = document.querySelectorAll('.lightbox-trigger');
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const closeBtn = document.getElementById('lightboxClose');
+  <!-- SCRIPT 2: Lightbox Gallery with Next / Prev Controls -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const images = Array.from(document.querySelectorAll('.gallery-grid img, .lightbox-trigger'));
+      const overlay = document.getElementById('lb-overlay');
+      const imgEl = document.getElementById('lb-img');
+      const capEl = document.getElementById('lb-cap');
+      const countEl = document.getElementById('lb-count');
+      const prevBtn = document.getElementById('lb-prev');
+      const nextBtn = document.getElementById('lb-next');
+      const closeBtn = document.getElementById('lb-close');
+      if (!images.length || !overlay || !imgEl) return;
 
-      triggerImages.forEach(img => {
+      let list = images;
+      let index = 0;
+
+      function show(nextIndex) {
+        if (!list.length) return;
+        index = (nextIndex + list.length) % list.length;
+        const current = list[index];
+        
+        imgEl.style.opacity = '0';
+        setTimeout(() => {
+          imgEl.src = current.src;
+          imgEl.alt = current.alt || 'Screenshot';
+          capEl.textContent = current.alt || '';
+          countEl.textContent = (index + 1) + ' / ' + list.length;
+          imgEl.style.opacity = '1';
+        }, 100);
+      }
+
+      function openAt(startIndex) {
+        index = startIndex;
+        show(startIndex);
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      images.forEach((img, i) => {
         img.addEventListener('click', () => {
-          lightbox.classList.add('active');
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
+          openAt(i);
         });
       });
 
-      function closeLightbox() {
-        lightbox.classList.remove('active');
-        lightboxImg.src = "";
-        lightboxImg.alt = "";
-      }
-
-      closeBtn.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(index - 1);
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(index + 1);
+      });
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeLightbox();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === "Escape") closeLightbox();
+        if (!overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
       });
+
+      // Touch swipe for mobile
+      let startX = 0;
+      overlay.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      overlay.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (Math.abs(diff) > 45) show(diff < 0 ? index + 1 : index - 1);
+      }, { passive: true });
     });
   </script>
 </body>
