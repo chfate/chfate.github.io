@@ -380,5 +380,165 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Fade-in animation
+      const elements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      elements.forEach(el => observer.observe(el));
+
+      // Skip first 18 seconds of hero video
+      const heroVideo = document.getElementById('heroVideo');
+      if (heroVideo) {
+        heroVideo.currentTime = 18;
+      }
+
+      // ===== LIGHTBOX WITH ARROWS =====
+      const triggerImages = Array.from(document.querySelectorAll('.lightbox-trigger'));
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      if (!lightbox || triggerImages.length === 0) return;
+
+      // Προσθήκη στυλ για τα βελάκια
+      const arrowStyles = document.createElement('style');
+      arrowStyles.textContent = `
+        .lightbox-nav-btn {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          background: rgba(0, 0, 0, 0.45);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          width: 52px;
+          height: 52px;
+          border-radius: 50%;
+          font-size: 2.2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          z-index: 10000;
+          transition: all 0.25s ease;
+          user-select: none;
+          padding: 0;
+          line-height: 1;
+        }
+        .lightbox-nav-btn:hover {
+          background: rgba(255, 255, 255, 0.2);
+          border-color: rgba(255, 255, 255, 0.6);
+          transform: translateY(-50%) scale(1.08);
+        }
+        #lightboxPrev { left: 24px; }
+        #lightboxNext { right: 24px; }
+        @media (max-width: 768px) {
+          .lightbox-nav-btn { width: 42px; height: 42px; font-size: 1.6rem; }
+          #lightboxPrev { left: 10px; }
+          #lightboxNext { right: 10px; }
+        }
+      `;
+      document.head.appendChild(arrowStyles);
+
+      // Δημιουργία των κουμπιών Previous & Next
+      let prevBtn = document.getElementById('lightboxPrev');
+      let nextBtn = document.getElementById('lightboxNext');
+
+      if (!prevBtn) {
+        prevBtn = document.createElement('button');
+        prevBtn.id = 'lightboxPrev';
+        prevBtn.className = 'lightbox-nav-btn';
+        prevBtn.innerHTML = '&#8249;';
+        prevBtn.setAttribute('aria-label', 'Previous image');
+        lightbox.appendChild(prevBtn);
+      }
+
+      if (!nextBtn) {
+        nextBtn = document.createElement('button');
+        nextBtn.id = 'lightboxNext';
+        nextBtn.className = 'lightbox-nav-btn';
+        nextBtn.innerHTML = '&#8250;';
+        nextBtn.setAttribute('aria-label', 'Next image');
+        lightbox.appendChild(nextBtn);
+      }
+
+      let currentIndex = 0;
+
+      function showImage(index) {
+        currentIndex = (index + triggerImages.length) % triggerImages.length;
+        lightboxImg.style.opacity = '0';
+        lightboxImg.style.transition = 'opacity 0.15s ease';
+        setTimeout(() => {
+          lightboxImg.src = triggerImages[currentIndex].src;
+          lightboxImg.alt = triggerImages[currentIndex].alt || '';
+          lightboxImg.style.opacity = '1';
+        }, 120);
+      }
+
+      triggerImages.forEach((img, idx) => {
+        img.addEventListener('click', () => {
+          currentIndex = idx;
+          lightbox.classList.add('active');
+          showImage(currentIndex);
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        setTimeout(() => {
+          lightboxImg.src = "";
+          lightboxImg.alt = "";
+        }, 200);
+      }
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showImage(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showImage(currentIndex + 1);
+      });
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Πλοήγηση με πληκτρολόγιο (Escape, Αριστερό / Δεξί βελάκι)
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showImage(currentIndex - 1);
+        if (e.key === "ArrowRight") showImage(currentIndex + 1);
+      });
+
+      // Υποστήριξη Swipe σε κινητά
+      let touchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) showImage(currentIndex + 1);
+          else showImage(currentIndex - 1);
+        }
+      }, { passive: true });
+    });
+  </script>
 </body>
 </html>
